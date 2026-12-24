@@ -1,36 +1,37 @@
-# Lareira de Natal
+# Joel's Fireplace
 
-Uma lareira de Natal interativa em 3D, num único ficheiro HTML, com som de lenha a arder.
+An interactive 3D Christmas fireplace in a single HTML file, with the sound of burning wood.
 
-**[Abrir a lareira](https://mrjoelpt.github.io/lareira-de-natal/)**
+**[Light the fire](https://mrjoelpt.github.io/joels-fireplace/)**
 
-![Lareira acesa, com meias, coroa e árvore de Natal](preview.jpg)
+![The fireplace lit, with stockings, wreath and Christmas tree](preview.jpg)
 
-## O que faz
+## Features
 
-- Fogo volumétrico, brasas, faúlhas e sombras em tempo real (WebGL)
-- Crepitar da lenha e caixa de música ("Noite Feliz") sintetizados no browser, sem ficheiros de áudio
-- Temporizador: ao fim do tempo escolhido, o fogo vai virando brasas até ser atiçado
-- Luzes independentes na árvore, na fita e na coroa, com 19 modos e 13 conjuntos de cores
-- Velas, cortinas, meias e presentes reagem ao toque
-- A interface esconde-se ao fim de 5 segundos
+- Volumetric fire, embers, sparks and live shadows (WebGL)
+- Crackling wood and a music box ("Silent Night") synthesised in the browser, with no audio files
+- Stoking timer: when the time you set runs out, the fire dies down to embers
+- Separate lights on the tree, garland and wreath, with 19 modes and 13 colour sets
+- Candles, curtains, stockings and presents react to a tap
+- The interface hides after 5 seconds
+- Follows the device language: Português, English, Español, Català, Français, Deutsch, Italiano
 
-## Controlos
+## Controls
 
-| Ação | Rato ou toque | Tecla |
+| Action | Mouse or touch | Key |
 | --- | --- | --- |
-| Rodar a vista | Arrastar | Setas |
-| Zoom | Roda ou dois dedos | `+` / `-` |
-| Acender ou apagar a lareira | Botão | `F` |
-| Pôr lenha | Botão | `L` |
-| Atiçar | Botão ou tocar no fogo | `A` |
-| Modo seguinte das luzes | Botão, ou tocar na árvore, fita ou coroa | `N` |
-| Acender ou apagar só umas luzes | Manter premido nelas | |
-| Cortinas | Tocar na janela | `C` |
-| Música | Botão | `M` |
+| Turn the view | Drag | Arrows |
+| Zoom | Wheel or pinch | `+` / `-` |
+| Light or put out the fire | Button | `F` |
+| Add a log | Button | `L` |
+| Stoke | Button, or tap the fire | `A` |
+| Next light mode | Button, or tap the tree, garland or wreath | `N` |
+| Turn one string of lights on or off | Press and hold it | |
+| Curtains | Tap the window | `C` |
+| Music | Button | `M` |
 
-## Usar localmente
+## Run it locally
 
-Abre o `index.html` num browser. Precisa de internet para carregar o [three.js](https://threejs.org) e os tipos de letra.
+Open `index.html` in a browser. It needs internet to load [three.js](https://threejs.org) and the fonts.
 
 made by MrJoelPt ❤️

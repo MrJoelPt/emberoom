@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lareira de Natal</title>
-<meta name="claude:search" content="Uma lareira de Natal interativa em 3D, com fogo volumétrico, brasas, faúlhas e som de lenha a crepitar gerado em tempo real. Começa tudo apagado, com um botão para acender a lareira. Dá para rodar a vista, pôr lenha, atiçar o fogo, definir ao fim de quanto tempo o fogo vira brasas, trocar os modos das luzes de Natal em separado na árvore, na fita e na coroa, abrir e fechar as cortinas, apagar velas e ouvir uma caixa de música. Sala à noite com árvore, meias, presentes e neve à janela. Também: Christmas fireplace, yule log, fire simulator, ambiente relaxante.">
+<meta name="claude:search" content="Uma lareira de Natal interativa em 3D, com fogo volumétrico, brasas, faúlhas e som de lenha a crepitar gerado em tempo real. Começa tudo apagado, com um botão para acender a lareira. Dá para rodar a vista, pôr lenha, atiçar o fogo, definir ao fim de quanto tempo o fogo vira brasas, trocar os modos das luzes de Natal em separado na árvore, na fita e na coroa, abrir e fechar as cortinas, apagar velas e ouvir uma caixa de música. Sala à noite com árvore, meias, presentes e neve à janela. A língua segue o dispositivo (português, inglês, espanhol, catalão, francês, alemão, italiano). Também: Christmas fireplace, yule log, fire simulator, ambiente relaxante.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito+Sans:wght@400;600&display=swap">
 <style>
@@ -20,17 +20,18 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="Lareira de Natal em 3D. Setas para rodar, L para pôr lenha, A para atiçar."></canvas>
+<canvas id="c" tabindex="0" data-a="scene"></canvas>
 
 <style>
 header{position:fixed;top:16px;left:18px;right:122px;pointer-events:none;text-shadow:0 1px 10px #000}
-h1{font:400 clamp(28px,5vw,40px)/1.05 "Berkshire Swash",Georgia,serif;margin:0 0 4px}
+h1{white-space:nowrap;font:400 clamp(22px,6.2vw,40px)/1.05 "Berkshire Swash",Georgia,serif;margin:0 0 4px}
+[hidden]{display:none!important}
 header p{margin:0;white-space:nowrap;font-weight:400;font-size:15px}
 #full{position:fixed;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:12px;background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<header class="ui"><h1>Lareira de Natal</h1><p id="count"></p></header>
-<button id="full" class="ui" aria-label="Ecrã inteiro"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<header class="ui"><h1 data-t="title">Lareira de Natal</h1><p id="count"></p></header>
+<button id="full" class="ui" data-a="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 
 <style>
 #gear{position:fixed;top:14px;right:66px;width:44px;height:44px;border:0;border-radius:12px;background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -42,7 +43,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #set p{margin:4px 0 0;font-weight:400;font-size:14px}
 #set input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--accent)}
 #cols>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:14px;font-size:15px}
-#cols button{min-width:92px}#cols select{grid-column:1/-1;width:100%;height:44px;padding:0 12px;border:1px solid rgba(255,214,170,.3);border-radius:11px;background:#1a0b07;color:var(--ink);font:600 16px "Nunito Sans",system-ui,sans-serif}
+#cols button{min-width:92px}#cols select{grid-column:1/-1}#set select{width:100%;height:44px;padding:0 12px;border:1px solid rgba(255,214,170,.3);border-radius:11px;background:#1a0b07;color:var(--ink);font:600 16px "Nunito Sans",system-ui,sans-serif}
 #chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #set button{min-height:44px;border:0;border-radius:11px;background:rgba(255,214,170,.12);color:var(--ink);font:inherit;cursor:pointer}
 #set button[aria-pressed=true]{background:var(--accent);color:#2a0f06}
@@ -51,22 +52,26 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}
 @media(min-width:561px){.phone{display:none!important}}
 </style>
-<button id="gear" class="ui" aria-label="Definições" aria-expanded="false" aria-controls="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
-<section id="set" hidden aria-label="Definições">
-<h2>Definições</h2>
-<div class="lb"><span>Tempo até ser preciso atiçar</span></div>
+<button id="gear" class="ui" data-a="set" aria-expanded="false" aria-controls="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+<section id="set" hidden data-a="set">
+<h2 data-t="set">Definições</h2>
+<div class="lb"><span data-t="time">Tempo até ser preciso atiçar</span></div>
 <div id="chips"></div>
-<label class="own" for="mins">Outro <input id="mins" type="number" inputmode="numeric" min="1" max="600" step="1"> minutos</label>
+<label class="own" for="mins"><span data-t="other">Outro</span> <input id="mins" type="number" inputmode="numeric" min="1" max="600" step="1"> <span data-t="min">minutos</span></label>
 <p id="left" aria-live="off"></p>
-<label for="fade">Passagem a brasas <output id="fadeO"></output></label>
+<label for="fade"><span data-t="fade">Passagem a brasas</span> <output id="fadeO"></output></label>
 <input id="fade" type="range" min="5" max="80" step="5">
-<label class="phone" for="vol2">Volume</label>
+<label class="phone" for="vol2" data-t="vol">Volume</label>
 <input class="phone" id="vol2" type="range" min="0" max="1" step=".01" value=".8">
-<div class="two"><button id="now">Ver as brasas</button><button id="again">Atiçar agora</button></div>
-<div class="lb"><span>Luzes de Natal</span></div>
+<div class="two"><button id="now" data-t="embers">Ver as brasas</button><button id="again" data-t="again">Atiçar agora</button></div>
+<div class="lb"><span data-t="xmas">Luzes de Natal</span></div>
 <div id="cols"></div>
-<label for="every">Trocar de modo <output id="everyO"></output></label>
+<label for="every"><span data-t="change">Trocar de modo</span> <output id="everyO"></output></label>
 <input id="every" type="range" min="5" max="65" step="5">
+<label for="logo" data-t="logo">Logótipo da empresa</label>
+<select id="logo"></select>
+<label for="lang" data-t="lang">Língua</label>
+<select id="lang"></select>
 </section>
 
 <style>
@@ -82,22 +87,56 @@ nav button[aria-pressed=true]{color:var(--accent)}
 #vol{width:110px;height:44px;align-self:center;margin:0 10px 0 4px;accent-color:var(--accent)}
 #mark{position:fixed;left:14px;bottom:12px;font-size:13px;font-weight:400;opacity:.8;text-shadow:0 1px 5px #000;pointer-events:none}
 #out{width:66px}#lights{width:78px;white-space:nowrap}
-@media(max-width:560px){#vol{display:none}nav button{min-width:46px;padding:7px 1px}#out{width:56px}#lights{width:74px}}
+@media(max-width:560px){#vol{display:none}nav button{min-width:46px;padding:7px 1px}#out{width:60px}#lights{width:76px}}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:var(--bg);font:400 26px/1.3 "Berkshire Swash",Georgia,serif;padding:24px;transition:opacity 1.4s;pointer-events:none}
 </style>
 <div id="hint" style="opacity:0">Toca nas velas, na árvore, na fita e na coroa para as acender.</div>
-<button id="light"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3 2-4 .5 1.500 1.200 2 2 2 .6-3-.5-6 2-9z"/></svg>Acender lareira</button>
-<nav class="ui" aria-label="Controlos">
-<button id="log"><svg viewBox="0 0 24 24"><ellipse cx="6" cy="12" rx="3" ry="5"/><path d="M6 7h12c1.700 0 3 2.200 3 5s-1.300 5-3 5H6M12 10h5M11 14h4"/></svg>Lenha</button>
+<button id="light" data-t="light"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3 2-4 .5 1.500 1.200 2 2 2 .6-3-.5-6 2-9z"/></svg>Acender lareira</button>
+<nav class="ui" data-a="title">
+<button id="log" data-t="log"><svg viewBox="0 0 24 24"><ellipse cx="6" cy="12" rx="3" ry="5"/><path d="M6 7h12c1.700 0 3 2.200 3 5s-1.300 5-3 5H6M12 10h5M11 14h4"/></svg>Lenha</button>
 <button id="out" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.300 7.200a8 8 0 1 0 11.400 0"/></svg><span>Acender</span></button>
-<button id="poke"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3 2-4 .5 1.500 1.200 2 2 2 .6-3-.5-6 2-9z"/></svg>Atiçar</button>
+<button id="poke" data-t="poke"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3 2-4 .5 1.500 1.200 2 2 2 .6-3-.5-6 2-9z"/></svg>Atiçar</button>
 <button id="lights" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 3l5 6h-3l4 5h-4l4 5H6l4-5H6l4-5H7zM12 19v2"/></svg><span>Luzes</span></button>
-<button id="music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>Música</button>
+<button id="music" data-t="music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>Música</button>
 <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM16 9c1.500 1.700 1.500 4.300 0 6M18.500 6.500c3 3 3 8 0 11"/></svg><span>Som</span></button>
-<input id="vol" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volume">
+<input id="vol" type="range" min="0" max="1" step=".01" value=".8" data-a="vol">
 </nav>
 <div id="mark">made by MrJoelPt ❤️</div>
-<div id="load">A preparar a sala…</div>
+<div id="load" data-t="load">A preparar a sala…</div>
+
+<script>
+/* Interface text. The language follows the device (navigator.languages) unless one is chosen in the settings; English is the fallback. */
+const TXT={
+pt:{name:'Português',title:'Lareira de Natal',load:'A preparar a sala…',nogl:'Este browser não consegue mostrar 3D (WebGL). Experimenta noutro browser.',hint:'Toca nas velas, na árvore, na fita e na coroa para as acender.',light:'Acender lareira',log:'Lenha',on:'Acender',off:'Apagar',poke:'Atiçar',lights:'Luzes',music:'Música',sound:'Som',mute:'Sem som',full:'Ecrã inteiro',set:'Definições',scene:'Lareira de Natal em 3D. Setas para rodar, F para acender, L para pôr lenha, A para atiçar.',time:'Tempo até ser preciso atiçar',endless:'Sem fim',other:'Outro',min:'minutos',fade:'Passagem a brasas',fadeOff:'desligada',last:x=>`últimos ${x}`,vol:'Volume',embers:'Ver as brasas',again:'Atiçar agora',xmas:'Luzes de Natal',str:['Árvore','Fita','Coroa'],lit:'Acesa',unlit:'Apagada',colours:'cores',mode:'modo',change:'Trocar de modo',every:n=>`a cada ${n} s`,only:'só no botão',always:'O fogo arde sempre, sem precisar de ser atiçado.',left:t=>`Faltam ${t}`,turning:', já a virar brasas',done:'Só restam brasas. Atiça ou põe lenha.',cold:'A lareira está apagada.',logo:'Logótipo da empresa',logos:['Desligado','Placa por cima do fogo','Letreiro luminoso na coroa','Gravado na pedra','Tecido no tapete'],lang:'Língua',auto:'Automática (do dispositivo)',merry:'Feliz Natal!',days:n=>`Faltam ${n} dias para o Natal`,hrs:(h,m)=>`${h===1?'Falta':'Faltam'} ${h} h ${m} min para o Natal`,mins:m=>`${m===1?'Falta':'Faltam'} ${m} min para o Natal`,
+ modes:['Ondas','Piscar','Sequência','Pisca-pisca','Desfile','Suave','Corrida','Arco-íris','Alternado','Cintilar','Cor a cor','Encher','Vai e vem','Pares','Encontro','Coração','Queda','Respirar','Fixas'],
+ pals:['Todas as cores','Branco quente','Vermelho e verde','Vermelho, branco e verde','Vermelho e dourado','Verde e dourado','Azul e branco','Rosa e roxo','Branco frio','Dourado','Vermelho','Verde','Azul']},
+en:{name:'English',title:'Christmas Fireplace',load:'Getting the room ready…',nogl:'This browser can’t show 3D (WebGL). Try another browser.',hint:'Tap the candles, tree, garland and wreath to light them.',light:'Light the fire',log:'Log',on:'Light',off:'Put out',poke:'Stoke',lights:'Lights',music:'Music',sound:'Sound',mute:'Muted',full:'Full screen',set:'Settings',scene:'Christmas fireplace in 3D. Arrow keys turn the view, F lights the fire, L adds a log, A stokes it.',time:'Time until it needs stoking',endless:'Endless',other:'Other',min:'minutes',fade:'Fade to embers',fadeOff:'off',last:x=>`last ${x}`,vol:'Volume',embers:'See the embers',again:'Stoke now',xmas:'Christmas lights',str:['Tree','Garland','Wreath'],lit:'On',unlit:'Off',colours:'colours',mode:'mode',change:'Change mode',every:n=>`every ${n} s`,only:'button only',always:'The fire burns forever, no stoking needed.',left:t=>`${t} left`,turning:', turning to embers',done:'Only embers left. Stoke it or add a log.',cold:'The fire is out.',logo:'Company logo',logos:['Off','Plaque above the fire','Lit sign on the wreath','Carved in the stone','Woven in the rug'],lang:'Language',auto:'Automatic (from device)',merry:'Merry Christmas!',days:n=>`${n} days until Christmas`,hrs:(h,m)=>`${h} h ${m} min until Christmas`,mins:m=>`${m} min until Christmas`,
+ modes:['Waves','Blink','Sequence','Twinkle','Parade','Slow glow','Chase','Rainbow','Alternate','Sparkle','Colour hop','Fill up','Sweep','Pairs','Meet','Heartbeat','Falling','Breathe','Steady'],
+ pals:['All colours','Warm white','Red and green','Red, white and green','Red and gold','Green and gold','Blue and white','Pink and purple','Cool white','Gold','Red','Green','Blue']},
+es:{name:'Español',title:'Chimenea de Navidad',load:'Preparando el salón…',nogl:'Este navegador no puede mostrar 3D (WebGL). Prueba con otro.',hint:'Toca las velas, el árbol, la guirnalda y la corona para encenderlos.',light:'Encender chimenea',log:'Leña',on:'Encender',off:'Apagar',poke:'Avivar',lights:'Luces',music:'Música',sound:'Sonido',mute:'Silencio',full:'Pantalla completa',set:'Ajustes',scene:'Chimenea de Navidad en 3D. Flechas para girar, F para encender, L para echar leña, A para avivar.',time:'Tiempo hasta tener que avivarlo',endless:'Sin fin',other:'Otro',min:'minutos',fade:'Paso a brasas',fadeOff:'desactivado',last:x=>`últimos ${x}`,vol:'Volumen',embers:'Ver las brasas',again:'Avivar ahora',xmas:'Luces de Navidad',str:['Árbol','Guirnalda','Corona'],lit:'Sí',unlit:'No',colours:'colores',mode:'modo',change:'Cambiar de modo',every:n=>`cada ${n} s`,only:'solo con el botón',always:'El fuego arde siempre, sin tener que avivarlo.',left:t=>`Quedan ${t}`,turning:', ya se vuelve brasas',done:'Solo quedan brasas. Aviva el fuego o echa leña.',cold:'La chimenea está apagada.',logo:'Logotipo de la empresa',logos:['Desactivado','Placa sobre el fuego','Letrero luminoso en la corona','Grabado en la piedra','Tejido en la alfombra'],lang:'Idioma',auto:'Automático (del dispositivo)',merry:'¡Feliz Navidad!',days:n=>`Faltan ${n} días para Navidad`,hrs:(h,m)=>`${h===1?'Falta':'Faltan'} ${h} h ${m} min para Navidad`,mins:m=>`${m===1?'Falta':'Faltan'} ${m} min para Navidad`,
+ modes:['Ondas','Parpadeo','Secuencia','Intermitente','Desfile','Suave','Carrera','Arcoíris','Alterno','Destellos','Cambio','Llenado','Vaivén','Pares','Encuentro','Corazón','Caída','Respirar','Fijas'],
+ pals:['Todos los colores','Blanco cálido','Rojo y verde','Rojo, blanco y verde','Rojo y dorado','Verde y dorado','Azul y blanco','Rosa y morado','Blanco frío','Dorado','Rojo','Verde','Azul']},
+ca:{name:'Català',title:'Llar de foc de Nadal',load:'Preparant la sala…',nogl:'Aquest navegador no pot mostrar 3D (WebGL). Prova’n un altre.',hint:'Toca les espelmes, l’arbre, la garlanda i la corona per encendre’ls.',light:'Encendre el foc',log:'Llenya',on:'Encendre',off:'Apagar',poke:'Atiar',lights:'Llums',music:'Música',sound:'So',mute:'Silenci',full:'Pantalla completa',set:'Configuració',scene:'Llar de foc de Nadal en 3D. Fletxes per girar, F per encendre, L per posar llenya, A per atiar.',time:'Temps fins que calgui atiar',endless:'Sense fi',other:'Altre',min:'minuts',fade:'Pas a brases',fadeOff:'desactivat',last:x=>`últims ${x}`,vol:'Volum',embers:'Veure les brases',again:'Atiar ara',xmas:'Llums de Nadal',str:['Arbre','Garlanda','Corona'],lit:'Sí',unlit:'No',colours:'colors',mode:'mode',change:'Canviar de mode',every:n=>`cada ${n} s`,only:'només amb el botó',always:'El foc crema sempre, sense haver-lo d’atiar.',left:t=>`Queden ${t}`,turning:', ja es torna brases',done:'Només queden brases. Atia el foc o posa-hi llenya.',cold:'La llar de foc està apagada.',logo:'Logotip de l’empresa',logos:['Desactivat','Placa sobre el foc','Rètol lluminós a la corona','Gravat a la pedra','Teixit a la catifa'],lang:'Llengua',auto:'Automàtica (del dispositiu)',merry:'Bon Nadal!',days:n=>`Falten ${n} dies per Nadal`,hrs:(h,m)=>`${h===1?'Falta':'Falten'} ${h} h ${m} min per Nadal`,mins:m=>`${m===1?'Falta':'Falten'} ${m} min per Nadal`,
+ modes:['Ones','Parpelleig','Seqüència','Intermitent','Desfilada','Suau','Cursa','Arc iris','Altern','Espurnes','Canvi','Omplir','Vaivé','Parells','Trobada','Cor','Caiguda','Respirar','Fixes'],
+ pals:['Tots els colors','Blanc càlid','Vermell i verd','Vermell, blanc i verd','Vermell i daurat','Verd i daurat','Blau i blanc','Rosa i lila','Blanc fred','Daurat','Vermell','Verd','Blau']},
+fr:{name:'Français',title:'Cheminée de Noël',load:'On prépare le salon…',nogl:'Ce navigateur ne peut pas afficher la 3D (WebGL). Essayez-en un autre.',hint:'Touchez les bougies, le sapin, la guirlande et la couronne pour les allumer.',light:'Allumer le feu',log:'Bûche',on:'Allumer',off:'Éteindre',poke:'Attiser',lights:'Lumières',music:'Musique',sound:'Son',mute:'Muet',full:'Plein écran',set:'Réglages',scene:'Cheminée de Noël en 3D. Flèches pour tourner, F pour allumer, L pour une bûche, A pour attiser.',time:'Temps avant de devoir attiser',endless:'Sans fin',other:'Autre',min:'minutes',fade:'Passage aux braises',fadeOff:'désactivé',last:x=>`les ${x} de fin`,vol:'Volume',embers:'Voir les braises',again:'Attiser',xmas:'Lumières de Noël',str:['Sapin','Guirlande','Couronne'],lit:'Oui',unlit:'Non',colours:'couleurs',mode:'mode',change:'Changer de mode',every:n=>`toutes les ${n} s`,only:'bouton seul',always:'Le feu brûle toujours, sans avoir à l’attiser.',left:t=>`Reste ${t}`,turning:', bientôt en braises',done:'Il ne reste que des braises. Attisez ou ajoutez une bûche.',cold:'Le feu est éteint.',logo:'Logo de l’entreprise',logos:['Désactivé','Plaque au-dessus du feu','Enseigne sur la couronne','Gravé dans la pierre','Tissé dans le tapis'],lang:'Langue',auto:'Automatique (de l’appareil)',merry:'Joyeux Noël !',days:n=>`Noël dans ${n} jours`,hrs:(h,m)=>`Noël dans ${h} h ${m} min`,mins:m=>`Noël dans ${m} min`,
+ modes:['Vagues','Clignoter','Séquence','Scintiller','Défilé','Doux','Course','Arc-en-ciel','Alterné','Étincelles','Couleurs','Remplir','Va-et-vient','Paires','Rencontre','Cœur','Chute','Respirer','Fixes'],
+ pals:['Toutes les couleurs','Blanc chaud','Rouge et vert','Rouge, blanc et vert','Rouge et or','Vert et or','Bleu et blanc','Rose et violet','Blanc froid','Or','Rouge','Vert','Bleu']},
+de:{name:'Deutsch',title:'Weihnachtskamin',load:'Das Zimmer wird vorbereitet…',nogl:'Dieser Browser kann kein 3D (WebGL) anzeigen. Versuche einen anderen.',hint:'Tippe auf Kerzen, Baum, Girlande und Kranz, um sie anzuzünden.',light:'Kamin anzünden',log:'Holz',on:'An',off:'Aus',poke:'Schüren',lights:'Lichter',music:'Musik',sound:'Ton',mute:'Stumm',full:'Vollbild',set:'Einstellungen',scene:'Weihnachtskamin in 3D. Pfeiltasten drehen, F zündet an, L legt Holz nach, A schürt.',time:'Zeit bis zum nächsten Schüren',endless:'Endlos',other:'Andere',min:'Minuten',fade:'Übergang zur Glut',fadeOff:'aus',last:x=>`letzte ${x}`,vol:'Lautstärke',embers:'Glut ansehen',again:'Jetzt schüren',xmas:'Weihnachtslichter',str:['Baum','Girlande','Kranz'],lit:'An',unlit:'Aus',colours:'Farben',mode:'Modus',change:'Modus wechseln',every:n=>`alle ${n} s`,only:'nur per Knopf',always:'Das Feuer brennt immer, ganz ohne Schüren.',left:t=>`Noch ${t}`,turning:', wird schon zur Glut',done:'Nur noch Glut. Schüre das Feuer oder lege Holz nach.',cold:'Der Kamin ist aus.',logo:'Firmenlogo',logos:['Aus','Schild über dem Feuer','Leuchtschild am Kranz','In Stein graviert','In den Teppich gewebt'],lang:'Sprache',auto:'Automatisch (vom Gerät)',merry:'Frohe Weihnachten!',days:n=>`Noch ${n} Tage bis Weihnachten`,hrs:(h,m)=>`Noch ${h} h ${m} min bis Weihnachten`,mins:m=>`Noch ${m} min bis Weihnachten`,
+ modes:['Wellen','Blinken','Sequenz','Blinklicht','Parade','Sanft','Lauflicht','Regenbogen','Wechsel','Funkeln','Farbtausch','Füllen','Pendeln','Paare','Treffen','Herzschlag','Fallen','Atmen','Dauerlicht'],
+ pals:['Alle Farben','Warmweiß','Rot und Grün','Rot, Weiß und Grün','Rot und Gold','Grün und Gold','Blau und Weiß','Rosa und Lila','Kaltweiß','Gold','Rot','Grün','Blau']},
+it:{name:'Italiano',title:'Camino di Natale',load:'Preparo il salotto…',nogl:'Questo browser non può mostrare il 3D (WebGL). Provane un altro.',hint:'Tocca le candele, l’albero, il festone e la ghirlanda per accenderli.',light:'Accendi il camino',log:'Legna',on:'Accendi',off:'Spegni',poke:'Ravviva',lights:'Luci',music:'Musica',sound:'Suono',mute:'Muto',full:'Schermo intero',set:'Impostazioni',scene:'Camino di Natale in 3D. Frecce per ruotare, F per accendere, L per la legna, A per ravvivare.',time:'Tempo prima di doverlo ravvivare',endless:'Senza fine',other:'Altro',min:'minuti',fade:'Passaggio a braci',fadeOff:'disattivato',last:x=>`ultimi ${x}`,vol:'Volume',embers:'Vedi le braci',again:'Ravviva ora',xmas:'Luci di Natale',str:['Albero','Festone','Ghirlanda'],lit:'Sì',unlit:'No',colours:'colori',mode:'modalità',change:'Cambia modalità',every:n=>`ogni ${n} s`,only:'solo col pulsante',always:'Il fuoco arde sempre, senza doverlo ravvivare.',left:t=>`Mancano ${t}`,turning:', sta diventando brace',done:'Restano solo le braci. Ravviva o aggiungi legna.',cold:'Il camino è spento.',logo:'Logo aziendale',logos:['Disattivato','Targa sopra il fuoco','Insegna sulla ghirlanda','Inciso nella pietra','Tessuto nel tappeto'],lang:'Lingua',auto:'Automatica (del dispositivo)',merry:'Buon Natale!',days:n=>`Mancano ${n} giorni a Natale`,hrs:(h,m)=>`${h===1?'Manca':'Mancano'} ${h} h ${m} min a Natale`,mins:m=>`${m===1?'Manca':'Mancano'} ${m} min a Natale`,
+ modes:['Onde','Lampeggio','Sequenza','Lucciole','Sfilata','Dolce','Corsa','Arcobaleno','Alternato','Scintille','A colori','Riempi','Va e vieni','Coppie','Incontro','Cuore','Caduta','Respiro','Fisse'],
+ pals:['Tutti i colori','Bianco caldo','Rosso e verde','Rosso, bianco e verde','Rosso e oro','Verde e oro','Blu e bianco','Rosa e viola','Bianco freddo','Oro','Rosso','Verde','Blu']}};
+const deviceLang=()=>{for(const l of navigator.languages||[navigator.language||'en']){const k=l.slice(0,2).toLowerCase();if(TXT[k])return k}return'en'};
+let langPick='';try{const v=JSON.parse(localStorage.getItem('lareira')||'{}').lang;if(TXT[v])langPick=v}catch(e){}
+let X;
+/* writes all fixed text; elements name their string with data-t (text) or data-a (aria-label) */
+function fixedText(){const l=langPick||deviceLang();X=TXT[l];document.documentElement.lang=l==='pt'?'pt-PT':l;document.title=X.title;
+ for(const e of document.querySelectorAll('[data-t]')){const s=X[e.dataset.t],n=e.lastChild;if(n&&n.nodeType===3)n.data=s;else e.append(s)}
+ for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',X[e.dataset.a])}
+fixedText();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
@@ -109,7 +148,7 @@ const R=Math.random, rr=(a,b)=>a+(b-a)*R(), clamp=(x,a,b)=>Math.min(b,Math.max(a
 /* ---------- Renderer ---------- */
 let gl;
 try{ gl=new THREE.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'}); }
-catch(e){ $('load').textContent='Este browser não consegue mostrar 3D (WebGL). Experimenta noutro browser.'; throw e; }
+catch(e){ $('load').textContent=X.nogl; throw e; }
 gl.shadowMap.enabled=true; gl.shadowMap.type=THREE.PCFShadowMap;
 gl.toneMapping=THREE.NoToneMapping;
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x050302);
@@ -342,14 +381,16 @@ const MODES=[
  ['Coração',(f,t)=>{const c=t%1.5,b=x=>Math.exp(-(((c-x)*9)**2));return .12+1.1*b(.2)+.75*b(.55)}],
  ['Queda',(f,t)=>.05+1.5*Math.exp(-fract(t*.38+f.u*1.5+f.n%5*.2)*4.5)],
  ['Respirar',(f,t)=>.05+1.1*(.5-.5*Math.cos(t*1.3))],
- ['Fixas',(f,t)=>.95+.05*Math.sin(t*f.sp+f.ph)]].filter(m=>!calm||m[0]==='Fixas'||m[0]==='Suave');
+ ['Fixas',(f,t)=>.95+.05*Math.sin(t*f.sp+f.ph)]];MODES.forEach((m,i)=>m[4]=i); // place in the translated name list
+if(calm)MODES.splice(0,MODES.length,...MODES.filter(m=>m[0]==='Fixas'||m[0]==='Suave'));
 let every=15; // seconds per mode, 0 = stay
-function label(){const on=STR.filter(q=>q.on),same=on.length&&on.every(q=>q.prog===on[0].prog);$('lights').lastChild.textContent=same?MODES[on[0].prog][0]:'Luzes';$('lights').setAttribute('aria-pressed',on.length>0)}
+const modeName=i=>X.modes[MODES[i][4]];
+function label(){const on=STR.filter(q=>q.on),same=on.length&&on.every(q=>q.prog===on[0].prog);$('lights').lastChild.textContent=same?modeName(on[0].prog):X.lights;$('lights').setAttribute('aria-pressed',on.length>0)}
 function power(q,on){q.on=on;q.t=0;if(!on)q.prog=0}
 function advance(q){if(q.on){do q.prog=(q.prog+1)%MODES.length;while((MODES[q.prog][3]||0)>PAL[q.col][1].length);q.t=0}else power(q,true)}
 /* the button on the bar: moves on every string that is lit, or lights all three if none is */
 function allLights(){const on=STR.filter(q=>q.on);(on.length?on:STR).forEach(advance);show()}
-let sayT=0;function say(m){$('hint').textContent=m;$('hint').style.opacity=1;clearTimeout(sayT);sayT=setTimeout(()=>$('hint').style.opacity=0,2200)}
+let sayT=0;function say(m,ms=2200){$('hint').textContent=m;$('hint').style.opacity=1;clearTimeout(sayT);sayT=setTimeout(()=>$('hint').style.opacity=0,ms)}
 label();
 
 const treeL=new THREE.PointLight(0xffa04d,1,3.2,2);treeL.position.set(TX-.65,1.35,TZ+.95);scene.add(treeL);
@@ -359,7 +400,7 @@ const garL=new THREE.PointLight(0xffa04d,.5,2.2,2);garL.position.set(0,1.62,1.4)
 const tap=[]; // things that react to a tap
 const socks=[];
 /* tap a string of lights: its next mode; press and hold: on or off */
-{const ctl=q=>({q,tap(){advance(q);show();say(`${q.name}: ${MODES[q.prog][0]}`)},hold(){power(q,!q.on);show();say(`${q.name}: ${q.on?MODES[q.prog][0]:'apagada'}`)}}),inv=new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide});
+{const ctl=q=>({q,tap(){advance(q);show();say(`${X.str[STR.indexOf(q)]}: ${modeName(q.prog)}`)},hold(){power(q,!q.on);show();say(`${X.str[STR.indexOf(q)]}: ${q.on?modeName(q.prog):X.unlit}`)}}),inv=new THREE.MeshBasicMaterial({visible:false,side:THREE.DoubleSide});
  const zone=(g,x,y,z,o)=>{const m=mesh(g,inv,x,y,z,false);m.userData.o=o;tap.push(m)};const[a,b,c]=STR.map(ctl);
  zone(new THREE.ConeGeometry(.86,TH-.1,20),TX,.3+(TH-.1)/2,TZ,a);
  zone(new THREE.BoxGeometry(2.85,.24,.16),0,MY,MZ+.03,b);for(const k of[-1,1])zone(new THREE.BoxGeometry(.24,.55,.16),k*1.35,MY-.3,MZ,b);
@@ -472,6 +513,34 @@ const moon=new THREE.PointLight(0x5d83d6,1.3,3.5,2);moon.position.set(-2.3,1.8,.
  const pm=new THREE.PMREMGenerator(gl);scene.environment=pm.fromScene(s,.02).texture;
  scene.traverse(o=>{for(const m of[].concat(o.material||[]))if(m.isMeshStandardMaterial){if(m.metalness<.5)m.envMapIntensity=.22;m.userData.e=m.envMapIntensity;envM.add(m)}})}
 
+/* ---------- Company logo, off unless chosen in the settings ---------- */
+const LOGO={at:'',g:{}},LOGO_COL='#4df570';
+const LOGO_SRC=''; // a data: URI of a transparent PNG adds a logo option to the settings
+{const img=new Image();img.onload=()=>{const as=img.width/img.height;
+  const tint=(c,draw)=>{const k=cv(img.width,img.height),x=k.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,k.width,k.height);if(draw)draw(x,k);const t=tex(k,true);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return t};
+  const env=(m,e)=>{m.userData.e=m.envMapIntensity=e;envM.add(m);return m};
+  const grp=n=>{const g=LOGO.g[n]=new THREE.Group();g.visible=LOGO.at===n;scene.add(g);return g};
+  const face=(g,m,w,x,y,z,flat)=>{const o=mesh(new THREE.PlaneGeometry(w,w/as),m,x,y,z,false,g);if(flat)o.rotation.x=-Math.PI/2;return o};
+  const decal=o=>env(std({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,...o}),.3);
+  // brass-edged plaque on the lintel
+  {const g=grp('placa'),y=FT+.108,z=FZ+.022,w=.72,h=.2,br=env(std({color:0xb07a2e,metalness:.9,roughness:.32}),1.2);
+   mesh(rbox(w,h,.022,.006),br,0,y,z,true,g);mesh(rbox(w-.022,h-.022,.024,.005),env(std({color:0x14100e,metalness:.3,roughness:.42}),.4),0,y,z+.002,false,g);
+   for(const a of[-1,1])for(const b of[-1,1])mesh(new THREE.SphereGeometry(.0065,12,8),br,a*(w/2-.026),y+b*(h/2-.026),z+.014,false,g);
+   face(g,decal({map:tint(LOGO_COL),emissive:LOGO_COL,emissiveIntensity:.3,roughness:.4}),.53,0,y,z+.0155)}
+  // lit sign on a dark panel in the middle of the wreath
+  {const g=grp('neon'),z=FZ+.24,w=.62;mesh(rbox(w,w/as+.09,.018,.008),env(std({color:0x0b0a0a,roughness:1}),.1),0,WY,z,false,g);
+   const m=new THREE.MeshBasicMaterial({map:tint(LOGO_COL),transparent:true,depthWrite:false});m.color.setScalar(1.9);face(g,m,w-.09,0,WY,z+.0105);
+   const l=new THREE.PointLight(LOGO_COL,.22,1.5,2);l.position.set(0,WY-.05,z+.22);g.add(l)}
+  // cut into the hearth slab: dark recess with a lit lower lip
+  {const g=grp('pedra');face(g,decal({map:tint('#e6d8c6'),opacity:.38,roughness:.8}),.92,0,HB+.0012,.9785,true).renderOrder=1;face(g,decal({map:tint('#120d0a'),opacity:.88,roughness:1}),.92,0,HB+.0018,.975,true).renderOrder=2}
+  // woven panel on the rug
+  {const g=grp('tapete'),w=1.5,h=.5,k=cv(1024,Math.round(1024*h/w)),x=k.getContext('2d');x.fillStyle='#b99b72';x.fillRect(0,0,k.width,k.height);x.fillStyle='#3a0c0a';x.fillRect(14,14,k.width-28,k.height-28);x.strokeStyle='#b99b72';x.lineWidth=4;x.strokeRect(30,30,k.width-60,k.height-60);
+   const lw=k.width*.72;x.drawImage(tint('#e9d7b4').image,(k.width-lw)/2,(k.height-lw/as)/2,lw,lw/as);
+   const d=x.getImageData(0,0,k.width,k.height);for(let j=0,i=0;j<k.height;j++)for(let q=0;q<k.width;q++,i+=4){const n=(.84+.3*R())*(j%4<2?1:.86);d.data[i]*=n;d.data[i+1]*=n;d.data[i+2]*=n}x.putImageData(d,0,0);
+   const o=mesh(new THREE.PlaneGeometry(w,h),env(std({map:tex(k,true),bumpMap:tex(rugT[1],false),bumpScale:2,roughness:1,polygonOffset:true,polygonOffsetFactor:-2}),.2),0,.0235,1.735,false,g);o.rotation.x=-Math.PI/2}
+ };if(LOGO_SRC)img.src=LOGO_SRC}
+function setLogo(n){LOGO.at=n;for(const k in LOGO.g)LOGO.g[k].visible=k===n}
+
 /* ---------- Sparks ---------- */
 const NS=320,sp=[...Array(NS)].map(()=>({l:0,p:V(0,-9,0),v:V(0,0,0),m:1,s:1}));let si=0;
 const sG=new THREE.BufferGeometry(),sP=new Float32Array(NS*3),sA=new Float32Array(NS*2);sG.setAttribute('position',new THREE.BufferAttribute(sP,3));sG.setAttribute('a',new THREE.BufferAttribute(sA,2));
@@ -535,21 +604,21 @@ const snd={
  thud(){if(!live())return;const n=ac.currentTime;hit(n,1.3,true);hit(n+.03,.9,true);hit(n+.11,.5,true);const o=ac.createOscillator(),e=ac.createGain();o.frequency.setValueAtTime(130,n);o.frequency.exponentialRampToValueAtTime(55,n+.15);e.gain.setValueAtTime(.55,n);e.gain.exponentialRampToValueAtTime(.001,n+.22);o.connect(e).connect(fxBus);o.start(n);o.stop(n+.25);snd.shower(26,1.1)},
  shower(n,d){if(!live())return;const t=ac.currentTime;for(let i=0;i<n;i++)hit(t+Math.pow(R(),1.7)*d,rr(.05,.4),R()<.2)},
  poke(){burst(.5,500,1400,.3);snd.shower(34,1.3);if(live())hit(ac.currentTime+.05,.8,true)}};
-let muted=false;
-function setSound(on){soundOn=on;if(on){initAudio();if(ac)ac.resume()}if(ac)out.gain.setTargetAtTime(vol()*1.15,ac.currentTime,.15);$('sound').setAttribute('aria-pressed',on);$('sound').lastChild.textContent=on?'Som':'Sem som'}
+let muted=false,muted0=false; // muted0: has been on, so 'off' now means muted
+function setSound(on){soundOn=on;if(on)muted0=true;if(on){initAudio();if(ac)ac.resume()}if(ac)out.gain.setTargetAtTime(vol()*1.15,ac.currentTime,.15);$('sound').setAttribute('aria-pressed',on);$('sound').lastChild.textContent=on||!muted0?X.sound:X.mute}
 setInterval(schedule,120);
-$('sound').lastChild.textContent='Som';
+$('sound').lastChild.textContent=X.sound;
 
 /* ---------- Fire behaviour ---------- */
 const tA=new THREE.Color(),tB=new THREE.Color(),tC=new THREE.Color();let starK=0,fuel=.82,flare=0,level=.8,dropping=0;
 /* stoking timer: dur in minutes (0 = never dies down), fade = share of it, in %, spent turning into embers */
 let dur=15,fade=30,endAt=0,emb=0; // emb: 0 = flames, 1 = only embers
-try{const c=JSON.parse(localStorage.getItem('lareira')||'{}');if(c.dur>=0&&c.dur<=600)dur=+c.dur;if(c.fade>=5&&c.fade<=80)fade=+c.fade;if(Array.isArray(c.pal))STR.forEach((q,i)=>{const k=PAL.findIndex(p=>p[0]===c.pal[i]);if(k>=0)q.col=k});if(c.every>=0&&c.every<=60)every=+c.every}catch(e){}
+try{const c=JSON.parse(localStorage.getItem('lareira')||'{}');if(c.dur>=0&&c.dur<=600)dur=+c.dur;if(c.fade>=5&&c.fade<=80)fade=+c.fade;if(Array.isArray(c.pal))STR.forEach((q,i)=>{const k=PAL.findIndex(p=>p[0]===c.pal[i]);if(k>=0)q.col=k});if(c.every>=0&&c.every<=60)every=+c.every;if(['placa','neon','pedra','tapete'].includes(c.logo))setLogo(c.logo)}catch(e){}
 let lit=false,ig=0; // ig: 0 = cold, 1 = fully caught
 function ignite(){if(lit)return;lit=true;emb=0;flare=0;fuel=.82;restart();if(!muted&&!soundOn)setSound(true);snd.strike();spark(14,0,.3,.42,.7,0);
- $('light').classList.add('gone');outUI();$('hint').style.opacity=1;setTimeout(()=>$('hint').style.opacity=0,6500)}
+ $('light').classList.add('gone');outUI();say(X.hint,6500)}
 function douse(){lit=false;snd.douse();$('light').classList.remove('gone');outUI()}
-function outUI(){$('out').lastChild.textContent=lit?'Apagar':'Acender';$('out').setAttribute('aria-pressed',lit)}
+function outUI(){$('out').lastChild.textContent=lit?X.off:X.on;$('out').setAttribute('aria-pressed',lit)}
 const restart=()=>{endAt=Date.now()+dur*6e4};restart();
 const secs=()=>Math.max(0,(endAt-Date.now())/1000);
 const emberGoal=()=>dur&&lit?sm(1-clamp(secs()/(dur*60*fade/100),0,1)):0;
@@ -653,21 +722,31 @@ $('sound').onclick=()=>{setSound(!soundOn);muted=!soundOn};
 const volume=e=>{$('vol').value=$('vol2').value=e.target.value;setSound(+e.target.value>0)};$('vol').oninput=$('vol2').oninput=volume;
 /* settings */
 const OPT=[5,15,30,60,120,0];
-const opts=a=>a.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');
-$('cols').innerHTML=STR.map((q,i)=>`<div><span>${q.name}</span><button id="on${i}" data-s="${i}"></button><select id="pal${i}" data-s="${i}" data-k="col" aria-label="${q.name}: cores">${opts(PAL)}</select><select id="mod${i}" data-s="${i}" data-k="prog" aria-label="${q.name}: modo">${opts(MODES)}</select></div>`).join('');
-$('chips').innerHTML=OPT.map(m=>`<button data-m="${m}">${m?m<60?m+' min':m/60+' h':'Sem fim'}</button>`).join('');
+const opts=a=>a.map((n,i)=>`<option value="${i}">${n}</option>`).join(''),LK=['','placa','neon','pedra','tapete'];
+$('lang').innerHTML='<option value=""></option>'+Object.entries(TXT).map(([k,t])=>`<option value="${k}" lang="${k}">${t.name}</option>`).join('');
+if(!LOGO_SRC)$('logo').hidden=document.querySelector('[for=logo]').hidden=true;
+/* everything whose text depends on the language */
+function speak(){fixedText();
+ $('chips').innerHTML=OPT.map(m=>`<button data-m="${m}">${m?m<60?m+' min':m/60+' h':X.endless}</button>`).join('');
+ $('cols').innerHTML=STR.map((q,i)=>`<div><span>${X.str[i]}</span><button id="on${i}" data-s="${i}"></button><select id="pal${i}" data-s="${i}" data-k="col" aria-label="${X.str[i]}: ${X.colours}">${opts(X.pals)}</select><select id="mod${i}" data-s="${i}" data-k="prog" aria-label="${X.str[i]}: ${X.mode}">${opts(MODES.map((m,j)=>modeName(j)))}</select></div>`).join('');
+ $('logo').innerHTML=X.logos.map((n,i)=>`<option value="${LK[i]}">${n}</option>`).join('');$('logo').value=LOGO.at;
+ $('lang').options[0].textContent=X.auto;$('lang').value=langPick;
+ $('sound').lastChild.textContent=soundOn||!muted0?X.sound:X.mute;outUI();count();show()}
+$('lang').onchange=e=>{langPick=e.target.value;save();speak()};
+addEventListener('languagechange',()=>{if(!langPick)speak()});
 function left(){const q=Math.ceil(secs()),h=q/3600|0,m=(q%3600)/60|0,c=(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(q%60).padStart(2,'0');
- $('left').textContent=!dur?'O fogo arde sempre, sem precisar de ser atiçado.':!lit?'A lareira está apagada.':q?`Faltam ${c}${emberGoal()>0?', já a virar brasas':''}.`:'Só restam brasas. Atiça ou põe lenha.'}
-function lightsUI(){STR.forEach((q,i)=>{const b=$('on'+i);b.textContent=q.on?'Acesa':'Apagada';b.setAttribute('aria-pressed',q.on);for(const[e,v]of[[$('pal'+i),q.col],[$('mod'+i),q.prog]])if(document.activeElement!==e||+e.value!==v)e.value=v})}
+ $('left').textContent=!dur?X.always:!lit?X.cold:q?X.left(c)+(emberGoal()>0?X.turning:'')+'.':X.done}
+function lightsUI(){STR.forEach((q,i)=>{const b=$('on'+i);b.textContent=q.on?X.lit:X.unlit;b.setAttribute('aria-pressed',q.on);for(const[e,v]of[[$('pal'+i),q.col],[$('mod'+i),q.prog]])if(document.activeElement!==e||+e.value!==v)e.value=v})}
 function show(){for(const b of $('chips').children)b.setAttribute('aria-pressed',+b.dataset.m===dur);if(document.activeElement!==$('mins'))$('mins').value=dur||'';
- $('fade').value=fade;const f=dur*fade/100;$('fadeO').textContent=dur?`últimos ${f<1?Math.round(f*60)+' s':(Math.round(f*10)/10).toLocaleString('pt-PT')+' min'}`:'desligada';$('fade').disabled=!dur;$('now').disabled=!dur;$('now').style.opacity=dur?1:.45;left();
- lightsUI();$('every').value=every||65;$('everyO').textContent=every?`a cada ${every} s`:'só no botão';label()}
+ $('fade').value=fade;const f=dur*fade/100;$('fadeO').textContent=dur?X.last(f<1?Math.round(f*60)+' s':(Math.round(f*10)/10).toLocaleString(document.documentElement.lang)+' min'):X.fadeOff;$('fade').disabled=!dur;$('now').disabled=!dur;$('now').style.opacity=dur?1:.45;left();
+ lightsUI();$('every').value=every||65;$('everyO').textContent=every?X.every(every):X.only;label()}
 $('cols').onclick=e=>{const b=e.target.closest('button');if(b){const q=STR[b.dataset.s];power(q,!q.on);save()}};
 $('cols').onchange=e=>{const d=e.target.dataset,q=STR[d.s];if(!q)return;q[d.k]=+e.target.value;q.on=true;q.t=0;
  if((MODES[q.prog][3]||0)>PAL[q.col][1].length){if(d.k==='prog')q.col=0;else q.prog=0} // that mode needs more colours than this set has
  save()};
+$('logo').onchange=e=>{setLogo(e.target.value);if(LOGO.at==='tapete'){view.B=.36;view.R=4.7}save()}; // tilt down so the rug is in view
 $('every').oninput=()=>{const v=+$('every').value;every=v>60?0:v;STR.forEach(q=>q.t=0);save()};
-function save(){try{localStorage.setItem('lareira',JSON.stringify({dur,fade,pal:STR.map(q=>PAL[q.col][0]),every}))}catch(e){}show()}
+function save(){try{localStorage.setItem('lareira',JSON.stringify({dur,fade,pal:STR.map(q=>PAL[q.col][0]),every,logo:LOGO.at,lang:langPick}))}catch(e){}show()}
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;dur=+b.dataset.m;restart();save()};
 $('mins').oninput=()=>{const v=Math.round(+$('mins').value);if(v>=1&&v<=600){dur=v;restart();save()}};$('mins').onblur=show;
 $('fade').oninput=()=>{fade=+$('fade').value;save()};
@@ -677,22 +756,21 @@ const panel=o=>{$('set').hidden=!o;$('gear').setAttribute('aria-expanded',o);if(
 $('gear').onclick=()=>panel($('set').hidden);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('set').hidden){panel(false);$('gear').focus()}});
 el.addEventListener('pointerdown',()=>panel(false));
-setInterval(()=>{if(!$('set').hidden){left();lightsUI()}},500);show();
+setInterval(()=>{if(!$('set').hidden){left();lightsUI()}},500);
 $('music').onclick=()=>{musicOn=!musicOn;if(musicOn&&!soundOn)setSound(true);if(ac){musBus.gain.setTargetAtTime(musicOn?1:0,ac.currentTime,.25);if(musicOn){musI=0;beat=0;musT=0}}$('music').setAttribute('aria-pressed',musicOn)};
 if(!document.documentElement.requestFullscreen)$('full').hidden=true,$('full').style.display='none';
 $('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{$('full').style.display='none'})};
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='arrowleft')turn(-.12,0);else if(k==='arrowright')turn(.12,0);else if(k==='arrowup')turn(0,.06);else if(k==='arrowdown')turn(0,-.06);else if(k==='+')zoom(.88);else if(k==='-')zoom(1.14);else if(k==='l')addLog();else if(k==='a')poke();else if(k==='m')$('music').click();else if(k==='f')$('out').click();else if(k==='c')cur.tap();else if(k==='n')$('lights').click()});
-function count(){const n=new Date(),y=n.getFullYear(),d=n.getDate(),dec=n.getMonth()===11;let s;
- if(dec&&d===25)s='Feliz Natal!';else{let x=new Date(y,11,25);if(n>x)x=new Date(y+1,11,25);const m=Math.ceil((x-n)/6e4),h=Math.floor(m/60);
-  if(h>=48){const q=Math.ceil(h/24);s=`Faltam ${q} dias para o Natal`}else if(h>=1)s=`${h===1?'Falta':'Faltam'} ${h} h ${m%60} min para o Natal`;else s=`${m===1?'Falta':'Faltam'} ${m} min para o Natal`}
+function count(){const n=new Date(),y=n.getFullYear();let s;
+ if(n.getMonth()===11&&n.getDate()===25)s=X.merry;else{let x=new Date(y,11,25);if(n>x)x=new Date(y+1,11,25);const m=Math.ceil((x-n)/6e4),h=Math.floor(m/60);s=h>=48?X.days(Math.ceil(h/24)):h>=1?X.hrs(h,m%60):X.mins(m)}
  $('count').textContent=s}
-count();setInterval(count,15000);
+speak();setInterval(count,15000);
 
 /* ---------- Loop, with resolution that adapts to the device ---------- */
 let last=0,T=20,acc=0,fr=0;
 function step(dt){T+=dt;U.t.value=T%600;sim(dt,T);camera(dt,T)}
 for(let i=0;i<40;i++)step(1/30);
-window.__fire={ignite,douse,candles,candleAt,STR,MODES,PAL,cam,cur,step,draw,view,size,addLog,poke,stop:false};
+window.__fire={X:()=>X,setLogo,ignite,douse,candles,candleAt,STR,MODES,PAL,cam,cur,step,draw,view,size,addLog,poke,stop:false};
 function loop(now){if(window.__fire.stop)return;requestAnimationFrame(loop);const raw=(now-last)/1000;last=now;const dt=clamp(raw,.001,.05);step(dt);draw();
  if(raw<.25){acc+=raw;fr++;if(fr===50){const a=acc/fr;if(a>.0235&&scale>.7){scale=Math.max(.7,scale*.84);size()}acc=fr=0}}
  if(now-idleT>5000&&$('set').hidden&&!document.querySelector('.ui:focus-visible,.ui :focus-visible'))document.body.classList.add('idle')}
