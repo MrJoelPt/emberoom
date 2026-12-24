@@ -35,6 +35,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 | Action | Mouse or touch | Key |
 | --- | --- | --- |
 | Turn the view | Drag | Arrows |
+| Move the camera | Right button or middle button and drag, or two fingers | Shift + arrows |
 | Zoom | Wheel or pinch | `+` / `-` |
 | Reset the view | | `R` |
 | Light or put out the fire | Button | `F` |
