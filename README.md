@@ -17,9 +17,10 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Candles, curtains, stockings and presents react to a tap
 - Optional folding fire screen that stops the sparks
 - At midnight on Christmas Eve Santa comes down the chimney; at New Year there are fireworks outside
-- Presents open to show a small toy and a joke, or messages you write in the settings
+- Presents open to show a small toy and a joke
 - A cat sleeps on the rug and chases the toy car, a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nine old carols on a music box, with separate volumes for fire, wind, effects and music
+- Boxes in the corner are ready for New Year's Eve
 - Low-spec mode in the settings for weaker PCs
 - A nutcracker marches past the hearth and a remote-control car races over the rug from time to time
 - Santa flies past the moon now and then, and sometimes slips off the roof
@@ -33,13 +34,16 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 | --- | --- | --- |
 | Turn the view | Drag | Arrows |
 | Zoom | Wheel or pinch | `+` / `-` |
+| Reset the view | | `R` |
 | Light or put out the fire | Button | `F` |
 | Add a log | Button | `L` |
 | Stoke | Button, or tap the fire | `A` |
 | Next light mode | Button, or tap the tree, garland or wreath | `N` |
 | Turn one string of lights on or off | Press and hold it | |
 | Candles | Button, or tap each candle | `V` |
-| Open the window | Tap its brass handle, or in the settings | `J` |
+| Lights, candles, song list and sound mixer | Right-click (or press and hold) Lights, Candles, Music or Sound | |
+| Move a popup | Drag it | |
+| Open the window | Tap its brass handle | `J` |
 | Curtains | Tap the window | `C` |
 | Santa at the window | Press and hold the window | |
 | Fire screen | Button; tap the screen to remove it | `G` |
