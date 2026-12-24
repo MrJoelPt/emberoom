@@ -14,6 +14,8 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Separate lights on the tree, garland and wreath, with 19 modes and 13 colour sets
 - Candles, curtains, stockings and presents react to a tap
 - Optional folding fire screen that stops the sparks
+- Santa flies past the moon now and then, and sometimes slips off the roof
+- Star or wind turbine rotor on top of the tree
 - The interface hides after 5 seconds
 - Follows the device language: Português, English, Español, Català, Français, Deutsch, Italiano
 
@@ -29,7 +31,8 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 | Next light mode | Button, or tap the tree, garland or wreath | `N` |
 | Turn one string of lights on or off | Press and hold it | |
 | Curtains | Tap the window | `C` |
-| Fire screen | Settings | `G` |
+| Santa at the window | Press and hold the window | `P` |
+| Fire screen | Button; tap the screen to remove it | `G` |
 | Music | Button | `M` |
 
 ## Run it locally
