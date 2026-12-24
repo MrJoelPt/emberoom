@@ -59,4 +59,6 @@ made by MrJoelPt ❤️
 
 ## On a TV
 
-Open the page in the TV browser. Smart TVs get a big layout made for the remote: arrows choose, OK presses, holding OK opens more options, Back closes. If a TV is not recognised, add `?tv` to the address or turn on TV mode in the settings. The screen stays awake while the page is open.
+Open the page in the TV browser. Smart TVs get a big layout made for the remote: arrows choose, OK presses, holding OK opens more options. Going up from the buttons leads into the room. If a TV is not recognised, add `?tv` to the address or turn on TV mode in the settings. The screen stays awake while the page is open.
+
+On Android TV and Google TV (Xiaomi and others) browsers usually turn the arrows into a pointer. In TV Bro, hold OK, then press Down for Direct navigation, and the arrows go from button to button.
