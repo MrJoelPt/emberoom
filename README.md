@@ -24,7 +24,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Low-spec mode in the settings for weaker PCs
 - A nutcracker marches past the hearth and a remote-control car races over the rug from time to time
 - Santa flies past the moon now and then, and sometimes slips off the roof
-- The window opens: wind and snow blow in, the fire leans and nearby candles go out
+- The window opens: wind and snow blow in, the fire leans and the candles go out, and if it stays open too long so does the fire
 - The interface hides after 5 seconds
 - Follows the device language: Português, English, Español, Català, Français, Deutsch, Italiano
 
