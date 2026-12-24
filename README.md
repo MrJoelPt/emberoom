@@ -1,4 +1,6 @@
-# Joel's Fireplace
+<p align="center"><img src="logo.svg" width="128" alt="Joel's Fireplace logo"></p>
+
+<h1 align="center">Joel's Fireplace</h1>
 
 An interactive 3D Christmas fireplace in a single HTML file, with the sound of burning wood.
 
