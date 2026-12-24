@@ -56,3 +56,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 Open `index.html` in a browser. It needs internet to load [three.js](https://threejs.org) and the fonts.
 
 made by MrJoelPt ❤️
+
+## On a TV
+
+Open the page in the TV browser. Smart TVs get a big layout made for the remote: arrows choose, OK presses, holding OK opens more options, Back closes. If a TV is not recognised, add `?tv` to the address or turn on TV mode in the settings. The screen stays awake while the page is open.
