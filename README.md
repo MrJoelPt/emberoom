@@ -14,6 +14,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Separate lights on the tree, garland and wreath, with 19 modes and 13 colour sets
 - Candles, curtains, stockings and presents react to a tap
 - Optional folding fire screen that stops the sparks
+- A nutcracker marches past the hearth and a remote-control car races over the rug from time to time
 - Santa flies past the moon now and then, and sometimes slips off the roof
 - The window opens: wind and snow blow in, the fire leans and nearby candles go out
 - The interface hides after 5 seconds
