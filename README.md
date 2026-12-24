@@ -55,6 +55,11 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 
 Open `index.html` in a browser. It needs internet to load [three.js](https://threejs.org) and the fonts.
 
+## Credits
+
+The way the cat and the dog lie down, sit, get up, walk and shake is taken from motion capture of a real dog, from [AI4Animation](https://github.com/sebastianstarke/AI4Animation) (Sebastian Starke, He Zhang, Taku Komura, Jun Saito: *Mode-Adaptive Neural Networks for Quadruped Motion Control*, University of Edinburgh). That data is licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): it was resampled and adapted here, and it may not be used commercially.
+
+
 made by MrJoelPt ❤️
 
 ## On a TV
