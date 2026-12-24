@@ -28,7 +28,8 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Santa flies past the moon now and then, and sometimes slips off the roof
 - The window opens: wind and snow blow in, the fire leans and the candles go out, and if it stays open too long so does the fire
 - The interface hides after 5 seconds
-- Follows the device language: Português, English, Español, Català, Français, Deutsch, Italiano
+- Follows the device language: Português, English, Español, Català, Français, Deutsch, Italiano, Hrvatski, Polski
+- An optional resource monitor in the settings: frames per second, CPU and GPU time, memory, drawing and network
 
 ## Controls
 
