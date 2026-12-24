@@ -13,6 +13,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Stoking timer: when the time you set runs out, the fire dies down to embers
 - Separate lights on the tree, garland and wreath, with 19 modes and 13 colour sets
 - Candles, curtains, stockings and presents react to a tap
+- Optional folding fire screen that stops the sparks
 - The interface hides after 5 seconds
 - Follows the device language: Português, English, Español, Català, Français, Deutsch, Italiano
 
@@ -28,6 +29,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 | Next light mode | Button, or tap the tree, garland or wreath | `N` |
 | Turn one string of lights on or off | Press and hold it | |
 | Curtains | Tap the window | `C` |
+| Fire screen | Settings | `G` |
 | Music | Button | `M` |
 
 ## Run it locally
