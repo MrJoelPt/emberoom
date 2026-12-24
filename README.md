@@ -18,6 +18,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Presents open to show a small toy and a joke, or messages you write in the settings
 - A cat sleeps on the rug and chases the toy car, a train circles the tree, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nine old carols on a music box, with separate volumes for fire, wind, effects and music
+- Low-spec mode in the settings for weaker PCs
 - A nutcracker marches past the hearth and a remote-control car races over the rug from time to time
 - Santa flies past the moon now and then, and sometimes slips off the roof
 - The window opens: wind and snow blow in, the fire leans and nearby candles go out
