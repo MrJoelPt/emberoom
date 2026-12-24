@@ -19,10 +19,11 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - At midnight on Christmas Eve Santa comes down the chimney; at New Year there are fireworks outside
 - Presents open to show a small toy and a joke
 - A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
-- Nine old carols on a music box, with separate volumes for fire, wind, effects and music
+- Nineteen old carols on a music box, with separate volumes for fire, wind, effects and music
 - Boxes in the corner are ready for New Year's Eve
 - A small 3D world outside the window, with hills, fir trees and falling snow
-- Two tinsel garlands on the tree with colours you can change, and many kinds of ornaments
+- The tree is dressed differently on every visit: lights, two garlands and 124 ornaments of 14 kinds. The Tree menu changes each of them, one ornament at a time if you like, and padlocks keep the parts you want to stay
+- Animals in the yard: a fox, a hare, a stag, an owl on the fence and geese in the sky, leaving tracks in the snow
 - Low-spec mode in the settings for weaker PCs
 - A nutcracker marches past the hearth and a remote-control car races over the rug from time to time
 - Santa flies past the moon now and then, and sometimes slips off the roof
@@ -36,8 +37,8 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 | Action | Mouse or touch | Key |
 | --- | --- | --- |
 | Turn the view | Drag | Arrows |
-| Move the camera | Right button or middle button and drag, or two fingers | Shift + arrows |
-| Zoom | Wheel or pinch | `+` / `-` |
+| Move the camera | Right button or middle button and drag, or two fingers (also on a touchpad) | Shift + arrows |
+| Zoom | Wheel or pinch (Ctrl + two fingers on a touchpad) | `+` / `-` |
 | Reset the view | | `R` |
 | Light or put out the fire | Button | `F` |
 | Add a log | Button | `L` |
