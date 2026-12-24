@@ -23,6 +23,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Boxes in the corner are ready for New Year's Eve
 - A small 3D world outside the window, with hills, fir trees and falling snow
 - The tree is dressed differently on every visit: lights, two garlands and 124 ornaments of 14 kinds. The Tree menu changes each of them, one ornament at a time if you like, and padlocks keep the parts you want to stay
+- **Remote control from a phone:** open [/remote](https://mrjoelpt.github.io/joels-fireplace/remote/), type the 6-character code from Settings › Remote control (or scan its QR code) and change anything from there, with a live picture to tap and turn. Messages pass through the public MQTT relays of EMQX and HiveMQ, encrypted end to end
 - Animals in the yard: a fox, a hare, a stag, an owl on the fence and geese in the sky, leaving tracks in the snow
 - Low-spec mode in the settings for weaker PCs
 - A nutcracker marches past the hearth and a remote-control car races over the rug from time to time
