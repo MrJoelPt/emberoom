@@ -9,11 +9,15 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 ## Features
 
 - Volumetric fire, embers, sparks and live shadows (WebGL)
-- Crackling wood and a music box ("Silent Night") synthesised in the browser, with no audio files
+- Crackling wood and music synthesised in the browser, with no audio files
 - Stoking timer: when the time you set runs out, the fire dies down to embers
 - Separate lights on the tree, garland and wreath, with 19 modes and 13 colour sets
 - Candles, curtains, stockings and presents react to a tap
 - Optional folding fire screen that stops the sparks
+- At midnight on Christmas Eve Santa comes down the chimney; at New Year there are fireworks outside
+- Presents open to show a small toy and a joke, or messages you write in the settings
+- A cat sleeps on the rug and chases the toy car, a train circles the tree, cookies vanish when nobody is looking, and there is a marshmallow to toast
+- Nine old carols on a music box, with separate volumes for fire, wind, effects and music
 - A nutcracker marches past the hearth and a remote-control car races over the rug from time to time
 - Santa flies past the moon now and then, and sometimes slips off the roof
 - The window opens: wind and snow blow in, the fire leans and nearby candles go out
