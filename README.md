@@ -70,7 +70,7 @@ Open `index.html` in a browser. It needs internet to load [three.js](https://thr
 
 The Ambient button hides everything but the room and stops the surprises for as long as you choose. Over the last minutes the fire turns to embers, sound and light fade, and the screen goes black. Any key or touch brings up the time left; on the black screen it wakes the room.
 
-The clock on the mantel shows the time of the device.
+The clock on the mantel shows the time of the device. It ticks when you come close and strikes the hours, except in ambient mode; the chime can be turned off in the sound menu.
 
 ## On a TV
 
