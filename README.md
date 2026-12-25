@@ -21,7 +21,8 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Presents open to show a small toy and a joke, dealt out again on every visit
 - A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
-- The train has a button of its own, with speed, a pause between laps and volume
+- *Customize* gathers tree, candles, stockings, pet and train in one menu with tabs
+- The train has an on/off switch, speed, a pause between laps and volume
 - A low table by the presents holds the marshmallows, the cookies and a glass of milk
 - Boxes in the corner are ready for New Year's Eve
 - The snow stops now and then; with the window open it blows in, settles on the rug and melts
@@ -58,7 +59,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 | Stoke | Button, or tap the fire | `A` |
 | Next light mode | Button, or tap the tree, garland or wreath | `N` |
 | Turn one string of lights on or off | Press and hold it | |
-| Candles | Button, or tap each candle | `V` |
+| Candles | Tap each candle, or *Customize* | `V` |
 | Lights, candles, song list and sound mixer | Right-click (or press and hold) Lights, Candles, Music or Sound | |
 | Move a popup | Drag it | |
 | Open the window | Tap its brass handle | `J` |
