@@ -1,0 +1,28 @@
+Joel's Fireplace
+Copyright (c) 2026 MrJoelPt. All rights reserved.
+
+You may open and use the page at https://mrjoelpt.github.io/joels-fireplace/
+for personal enjoyment.
+
+No permission is granted to copy, modify, publish, distribute, sublicense or
+sell this project, its source code or its artwork, in whole or in part, without
+prior written permission from the copyright holder. Rights that GitHub's Terms
+of Service give to users of public repositories, such as viewing and forking on
+GitHub, are not affected.
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY ARISING FROM THE PROJECT OR ITS USE.
+
+Third-party material
+--------------------
+The following is not covered by the notice above and keeps its own terms:
+
+- three.js, MIT License, https://threejs.org (loaded from a CDN)
+- jsQR, Apache License 2.0, see remote/jsqr-LICENSE.txt
+- Animal movements adapted from the motion capture data of AI4Animation
+  (Sebastian Starke, He Zhang, Taku Komura, Jun Saito, University of Edinburgh),
+  CC BY-NC 4.0, https://github.com/sebastianstarke/AI4Animation
+- Fonts from Google Fonts, under their own open licenses
+- The carols are old traditional tunes; the arrangements here are part of the
+  project. Names and logos of other companies belong to their owners.

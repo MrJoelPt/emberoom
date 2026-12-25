@@ -82,7 +82,12 @@ On Android TV and Google TV (Xiaomi and others) browsers usually turn the arrows
 
 ## Credits
 
+- 3D drawing by [three.js](https://threejs.org) (MIT License)
 - The remote reads QR codes with [jsQR](https://github.com/cozmo/jsQR) (Apache License 2.0) on browsers that have no reader of their own
 - The way the cat and the dog lie down, sit, get up, walk and shake is taken from motion capture of a real dog, from [AI4Animation](https://github.com/sebastianstarke/AI4Animation) (Sebastian Starke, He Zhang, Taku Komura, Jun Saito: *Mode-Adaptive Neural Networks for Quadruped Motion Control*, University of Edinburgh). That data is licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): it was resampled and adapted here, and it may not be used commercially.
+
+## Copyright
+
+© 2026 MrJoelPt. All rights reserved. You are welcome to open and enjoy the page; copying, changing or republishing the code or the artwork needs written permission. The third-party parts listed under Credits keep their own licenses. See [LICENSE](LICENSE).
 
 made by MrJoelPt ❤️
