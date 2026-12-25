@@ -15,11 +15,12 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Stoking timer: when the time you set runs out, the fire dies down to embers
 - Separate lights on the tree, garland and wreath, with 19 modes and 13 colour sets
 - Candles, curtains, stockings and presents react to a tap
+- The wax of the candles comes in any colour (right-click or hold Candles)
 - Optional folding fire screen that stops the sparks
 - At midnight on Christmas Eve Santa comes down the chimney; at New Year there are fireworks outside
 - Presents open to show a small toy and a joke
 - A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
-- Nineteen old carols on a music box, with separate volumes for fire, wind, effects and music
+- Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
 - Boxes in the corner are ready for New Year's Eve
 - The snow stops now and then; with the window open it blows in, settles on the rug and melts
 - The bar at the bottom shows only the buttons you choose; every menu is in the settings too
