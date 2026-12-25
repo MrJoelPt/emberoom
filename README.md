@@ -23,6 +23,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
 - Boxes in the corner are ready for New Year's Eve
 - The snow stops now and then; with the window open it blows in, settles on the rug and melts
+- Each candle and each stocking can have a colour of its own
 - The bar at the bottom shows only the buttons you choose; every menu is in the settings too
 - A small 3D world outside the window, with hills, fir trees and falling snow
 - The tree is dressed differently on every visit: lights, two garlands and 124 ornaments of 14 kinds. The Tree menu changes each of them, one ornament at a time if you like, and padlocks keep the parts you want to stay
@@ -65,6 +66,7 @@ Open `index.html` in a browser. It needs internet to load [three.js](https://thr
 
 ## Credits
 
+- The remote reads QR codes with [jsQR](https://github.com/cozmo/jsQR) (Apache License 2.0) on browsers that have no reader of their own
 The way the cat and the dog lie down, sit, get up, walk and shake is taken from motion capture of a real dog, from [AI4Animation](https://github.com/sebastianstarke/AI4Animation) (Sebastian Starke, He Zhang, Taku Komura, Jun Saito: *Mode-Adaptive Neural Networks for Quadruped Motion Control*, University of Edinburgh). That data is licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): it was resampled and adapted here, and it may not be used commercially.
 
 
