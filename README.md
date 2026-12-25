@@ -65,18 +65,23 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 
 Open `index.html` in a browser. It needs internet to load [three.js](https://threejs.org) and the fonts.
 
-## Credits
+## Ambient mode
 
-- The remote reads QR codes with [jsQR](https://github.com/cozmo/jsQR) (Apache License 2.0) on browsers that have no reader of their own
-The way the cat and the dog lie down, sit, get up, walk and shake is taken from motion capture of a real dog, from [AI4Animation](https://github.com/sebastianstarke/AI4Animation) (Sebastian Starke, He Zhang, Taku Komura, Jun Saito: *Mode-Adaptive Neural Networks for Quadruped Motion Control*, University of Edinburgh). That data is licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): it was resampled and adapted here, and it may not be used commercially.
+The Ambient button hides everything but the room and stops the surprises for as long as you choose. Over the last minutes the fire turns to embers, sound and light fade, and the screen goes black. Any key or touch brings up the time left; on the black screen it wakes the room.
 
-
-made by MrJoelPt ❤️
+The clock on the mantel shows the time of the device.
 
 ## On a TV
 
 Open the page in the TV browser. Smart TVs get a big layout made for the remote: arrows choose, OK presses, holding OK opens more options. Going up from the buttons leads into the room. If a TV is not recognised, add `?tv` to the address or turn on TV mode in the settings. The screen stays awake while the page is open.
 
-Very slow TVs switch by themselves to an ultra-light mode: the room is drawn once and only the fire, the lights and the snow move, which takes a small fraction of the work. It can also be turned on in the settings or with `?lite`. On a computer the page follows the refresh rate of the screen, trimming the resolution a little if that is what it takes.
+Very slow TVs switch by themselves to an ultra-light mode: the room is drawn once and only the fire, the lights and the snow move, which takes a small fraction of the work. It can also be turned on in the settings or with `?lite`. Everywhere else, phones and tablets included, the picture is drawn at full quality; the resolution only drops if the device cannot hold 30 frames per second.
 
 On Android TV and Google TV (Xiaomi and others) browsers usually turn the arrows into a pointer. In TV Bro, hold OK, then press Down for Direct navigation, and the arrows go from button to button.
+
+## Credits
+
+- The remote reads QR codes with [jsQR](https://github.com/cozmo/jsQR) (Apache License 2.0) on browsers that have no reader of their own
+- The way the cat and the dog lie down, sit, get up, walk and shake is taken from motion capture of a real dog, from [AI4Animation](https://github.com/sebastianstarke/AI4Animation) (Sebastian Starke, He Zhang, Taku Komura, Jun Saito: *Mode-Adaptive Neural Networks for Quadruped Motion Control*, University of Edinburgh). That data is licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): it was resampled and adapted here, and it may not be used commercially.
+
+made by MrJoelPt ❤️
