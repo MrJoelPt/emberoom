@@ -30,6 +30,9 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - A small 3D world outside the window, with hills, fir trees and falling snow
 - The tree is dressed differently on every visit: lights, two garlands and 124 ornaments of 14 kinds. The Tree menu changes each of them, one ornament at a time if you like, and padlocks keep the parts you want to stay
 - **Remote control from a phone:** open [/remote](https://mrjoelpt.github.io/joels-fireplace/remote/), type the 6-character code from the Remote button (or scan its QR code) and change anything from there, with a live picture to tap and turn. Messages pass through the public MQTT relays of EMQX and HiveMQ, encrypted end to end
+- A snowman with a bowler hat and a lantern hops past the window and says hello
+- Walk around the whole room with WASD and the mouse (developer mode, on a computer)
+- Tells you when a new version is out
 - Animals in the yard: a fox, a hare, a stag, an owl on the fence and geese in the sky, leaving tracks in the snow
 - Low-spec mode in the settings for weaker PCs
 - A nutcracker marches past the hearth and a remote-control car races over the rug from time to time
@@ -65,6 +68,14 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 ## Run it locally
 
 Open `index.html` in a browser. It needs internet to load [three.js](https://threejs.org) and the fonts.
+
+## Fireplace for two
+
+In the settings, *Fireplace for two* makes a private link. Whoever opens it shares the room with you: fire, lights, candles, tree, stockings, pet and music change on both sides, and a heart button sends hearts. Messages pass through the same public relays as the remote, encrypted end to end; the key is in the part of the link that browsers never send.
+
+## Real weather
+
+Off unless you turn it on in the settings: the window then shows the weather of your city, with day and night. Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0), which receives the name of the city while it is on.
 
 ## Ambient mode
 
