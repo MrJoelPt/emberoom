@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Comando da lareira</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fTv10XLM1wh2Rjgc/VcfJdB9HPig9mzstjhbQLUoaX0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data: https://mrjoelpt.github.io; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IDrMeXKCc8STc7NSswkdUuNhZAsFzWcaKjFw7IuyNYc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data: https://mrjoelpt.github.io; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a0b07"><meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="https://mrjoelpt.github.io/joels-fireplace/logo.svg"><link rel="apple-touch-icon" href="https://mrjoelpt.github.io/joels-fireplace/icon-180.png">
@@ -120,7 +120,7 @@ const hi=()=>{if(ch){e0=0;wait=0;pend.clear();ch.send({t:'hi',z:!!window.Decompr
 function leave(msg){if(ch)ch.close();ch=null;store('lareiraRemote',null);show(false);$('msg').textContent=msg||'';$('code').value='';tab=''}
 const send=(o,hold)=>{if(!ch)return;o.e=++e0;if(hold){wait=e0;waitT=now();o.r=1;pend.set(e0,{o,t:now(),n:0})}ch.send(o)};
 /* what matters is sent again until the fireplace says it has it */
-setInterval(()=>{if(!ch)return;for(const[e,q]of pend)if(now()-q.t>800){q.t=now();if(++q.n>6)pend.delete(e);else ch.send(q.o)}},200);
+setInterval(()=>{if(!ch)return;for(const[e,q]of pend)if(now()-q.t>(q.o.t==='ph'?5000:800)){q.t=now();if(++q.n>6)pend.delete(e);else ch.send(q.o)}},200);
 $('code').oninput=()=>{const v=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(v!==$('code').value)$('code').value=v;$('msg').textContent='';if(v.length===6)pair(v)};
 $('aF').onsubmit=e=>{e.preventDefault();const v=$('code').value;if(v.length!==6){$('msg').textContent=X[5];return}$('code').blur();pair(v)};
 $('bye').onclick=()=>{if(ch)ch.send({t:'bye'});const c=ch;ch=null;setTimeout(()=>c&&c.close(),600);leave(X[13])};
@@ -165,8 +165,10 @@ $('note').lastChild.onclick=()=>leave('');
 $('keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;buzz();const i=b.dataset.i;stir();i.startsWith('ev')?send({t:'ev',i:+i.slice(2)},true):send({t:'nav',i},true)};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;buzz();tab=b.dataset.p;$('home').hidden=!!tab;$('menu').hidden=!tab;box.textContent='';box.id='';for(const q of $('tabs').children)q.setAttribute('aria-selected',q===b);const t=$('tabs');t.scrollTo({left:b.offsetLeft-t.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});$('body').scrollTop=0;stir();send({t:'tab',p:tab},true)};
 const key=e=>e.closest('[data-rk]');
-SR.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('button,summary');if(!el||!el.dataset.rk)return;if(el.tagName==='BUTTON'&&el.closest('form')){return}if(el.tagName==='BUTTON')e.preventDefault();buzz();stir();send({t:'c',p:tab,k:el.dataset.rk},true)});
+SR.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('button,summary');if(!el||!el.dataset.rk)return;if(el.tagName==='BUTTON'&&el.closest('form')){return}if(el.tagName==='BUTTON')e.preventDefault();buzz();stir();if(el.dataset.ph)return photo();send({t:'c',p:tab,k:el.dataset.rk},true)});
 SR.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input');if(!i.value)return;i.blur();send({t:'s',p:tab,k:f.dataset.rk,v:i.value},true);i.value=''});
+/* a photo from this phone for the frame on the mantel: made small here, then sent sealed like everything else */
+const photo=()=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{if(!f.files[0])return;const u=URL.createObjectURL(f.files[0]),i=new Image();i.onload=()=>{const k=Math.min(1,640/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);send({t:'ph',d:c.toDataURL('image/jpeg',.78)},true);stir()};i.src=u};f.click()};
 let inT=0,inQ=null;const flush=()=>{clearTimeout(inT);inT=0;if(inQ){send(inQ);inQ=null}};
 SR.addEventListener('input',e=>{const el=e.target;if(!el.dataset.rk||el.type==='password'||el.tagName==='SELECT')return;const o={t:'i',p:tab,k:el.dataset.rk,v:el.value};if(inQ&&inQ.k!==o.k)flush();inQ=o;stir();if(!inT)inT=setTimeout(flush,110);if(el.type==='range'||el.type==='color')held={el,down:true,till:0}});
 SR.addEventListener('change',e=>{const el=e.target;if(!el.dataset.rk||el.type==='password')return;inQ=null;flush();if(el.type==='range'||el.type==='color')held={el,down:false,till:now()+1300};stir();send({t:'i',p:tab,k:el.dataset.rk,v:el.value,c:1},true)});

@@ -23,6 +23,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
 - Boxes in the corner are ready for New Year's Eve
 - The snow stops now and then; with the window open it blows in, settles on the rug and melts
+- A picture frame on the mantel for a photo of your own, which stays in your browser
 - Each candle and each stocking can have a colour of its own
 - The bar at the bottom shows only the buttons you choose; every menu is in the settings too
 - A small 3D world outside the window, with hills, fir trees and falling snow
