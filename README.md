@@ -77,4 +77,6 @@ made by MrJoelPt ❤️
 
 Open the page in the TV browser. Smart TVs get a big layout made for the remote: arrows choose, OK presses, holding OK opens more options. Going up from the buttons leads into the room. If a TV is not recognised, add `?tv` to the address or turn on TV mode in the settings. The screen stays awake while the page is open.
 
+Very slow TVs switch by themselves to an ultra-light mode: the room is drawn once and only the fire, the lights and the snow move, which takes a small fraction of the work. It can also be turned on in the settings or with `?lite`. On a computer the page follows the refresh rate of the screen, trimming the resolution a little if that is what it takes.
+
 On Android TV and Google TV (Xiaomi and others) browsers usually turn the arrows into a pointer. In TV Bro, hold OK, then press Down for Direct navigation, and the arrows go from button to button.
