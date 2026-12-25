@@ -18,9 +18,11 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - The wax of the candles comes in any colour (right-click or hold Candles)
 - Optional folding fire screen that stops the sparks
 - At midnight on Christmas Eve Santa comes down the chimney; at New Year there are fireworks outside
-- Presents open to show a small toy and a joke
+- Presents open to show a small toy and a joke, dealt out again on every visit
 - A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
+- The train has a button of its own, with speed, a pause between laps and volume
+- A low table by the presents holds the marshmallows, the cookies and a glass of milk
 - Boxes in the corner are ready for New Year's Eve
 - The snow stops now and then; with the window open it blows in, settles on the rug and melts
 - A picture frame on the mantel for a photo of your own, which stays in your browser
