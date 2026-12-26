@@ -1,10 +1,12 @@
-<p align="center"><img src="logo.svg" width="128" alt="Joel's Fireplace logo"></p>
+<p align="center"><img src="logo.svg" width="128" alt="EmbeRoom logo"></p>
 
-<h1 align="center">Joel's Fireplace</h1>
+<h1 align="center">EmbeRoom</h1>
+
+<p align="center"><em>Interactive 3D fireplace</em></p>
 
 An interactive 3D Christmas fireplace in a single HTML file, with the sound of burning wood.
 
-**[Light the fire](https://mrjoelpt.github.io/joels-fireplace/)**
+**[Light the fire](https://mrjoelpt.github.io/emberoom/)**
 
 ![The fireplace lit, with stockings, wreath and Christmas tree](preview.jpg)
 
@@ -41,7 +43,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - A full reset at the end of the settings puts everything back to the start
 - A small 3D world outside the window, with hills, fir trees and falling snow
 - The tree is dressed differently on every visit: lights, two garlands and 124 ornaments of 14 kinds. Fifteen tops for the tree, nine of them stars. The Tree menu changes each of them, one ornament at a time if you like, padlocks keep the parts you want to stay, and the whole tree turns, with its top or without it
-- **Remote control from a phone:** open [/remote](https://mrjoelpt.github.io/joels-fireplace/remote/), type the 6-character code from the Remote button (or scan its QR code) and change anything from there, with a live picture to tap and turn; hold a button to open its menu. Messages pass through the public MQTT relays of EMQX and HiveMQ, encrypted end to end The invitation to the fireplace for two can be made and shared from the phone too, or under *More* on the page itself.
+- **Remote control from a phone:** open [/remote](https://mrjoelpt.github.io/emberoom/remote/), type the 6-character code from the Remote button (or scan its QR code) and change anything from there, with a live picture to tap and turn; hold a button to open its menu. Messages pass through the public MQTT relays of EMQX and HiveMQ, encrypted end to end The invitation to the fireplace for two can be made and shared from the phone too, or under *More* on the page itself.
 - A snowman with a bowler hat and a lantern hops past the window and says hello
 - Walk around the whole room with WASD and the mouse (developer mode, on a computer)
 - Tells you when a new version is out

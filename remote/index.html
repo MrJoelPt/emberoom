@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Joel's Fireplace. Copyright (c) 2026 MrJoelPt. All rights reserved. See LICENSE at https://github.com/MrJoelPt/joels-fireplace -->
-<title>Fireplace remote</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yfTw1cVTVQCXUKin4gN89vQVrmC4ypvXAB0IUPsnXHQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data: https://mrjoelpt.github.io; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; base-uri 'none'; form-action 'none'">
+<!-- EmbeRoom. Copyright (c) 2026 MrJoelPt. All rights reserved. See LICENSE at https://github.com/MrJoelPt/emberoom -->
+<title>EmbeRoom remote</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-WKEgD7o22jvOIvbgfsfTvDSlCQnP9rAqvOyfmVwWFpE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data: https://mrjoelpt.github.io; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a0b07"><meta name="referrer" content="no-referrer">
-<link rel="icon" type="image/svg+xml" href="https://mrjoelpt.github.io/joels-fireplace/logo.svg"><link rel="apple-touch-icon" href="https://mrjoelpt.github.io/joels-fireplace/icon-180.png">
+<link rel="icon" type="image/svg+xml" href="https://mrjoelpt.github.io/emberoom/logo.svg"><link rel="apple-touch-icon" href="https://mrjoelpt.github.io/emberoom/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito+Sans:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#140806;--ink:#ffeeda;--accent:#ffb45e;--panel:rgba(30,13,9,.78);--line:rgba(255,214,170,.16);--key:rgba(255,214,170,.12)}
@@ -176,7 +176,7 @@ $('keys').addEventListener('contextmenu',e=>{const b=e.target.closest('button');
 $('keys').onclick=e=>{const b=e.target.closest('button');if(!b||kNo&&now()-kNo<1500){kNo=0;return}if(b.dataset.only)return openM(b.dataset.m);buzz();const i=b.dataset.i;stir();i.startsWith('ev')?send({t:'ev',i:+i.slice(2)},true):send({t:'nav',i},true)};
 const key=e=>e.closest('[data-rk]');
 /* the invitation goes out from this phone, and only ever to the fireplace itself */
-const share=(u,done)=>{if(!/^https:\/\/mrjoelpt\.github\.io\/joels-fireplace\/#duo=[\w-]{22}$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/#duo=[\w-]{22}$/.test(u))return;const copy=()=>navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>say(done||'OK')).catch(()=>{});if(navigator.share)navigator.share({title:"Joel's Fireplace",url:u}).catch(e=>{if(e&&e.name!=='AbortError')copy()});else copy()};
+const share=(u,done)=>{if(!/^https:\/\/mrjoelpt\.github\.io\/emberoom\/#duo=[\w-]{22}$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/#duo=[\w-]{22}$/.test(u))return;const copy=()=>navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>say(done||'OK')).catch(()=>{});if(navigator.share)navigator.share({title:"EmbeRoom",url:u}).catch(e=>{if(e&&e.name!=='AbortError')copy()});else copy()};
 SR.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('button,summary');if(!el||!el.dataset.rk)return;if(el.tagName==='BUTTON'&&el.closest('form')){return}if(el.tagName==='BUTTON')e.preventDefault();buzz();stir();if(el.dataset.ph)return photo();if(el.dataset.link)return share(el.dataset.link,el.dataset.done);send({t:'c',p:tab,k:el.dataset.rk},true)});
 SR.addEventListener('submit',e=>{e.preventDefault();const f=e.target,i=f.querySelector('input');if(!i.value)return;i.blur();send({t:'s',p:tab,k:f.dataset.rk,v:i.value},true);i.value=''});
 /* a photo from this phone for the frame on the mantel: made small here, then sent sealed like everything else */
