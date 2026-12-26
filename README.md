@@ -22,7 +22,10 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
 - *Customize* gathers tree, room, candles, stockings, pet and toys in one menu with tabs, with a shuffle for every part and a turntable for the train, the car and the nutcracker
-- The room in other styles: 5 fireplaces, 16 floors (wood, marble, tiles, stone), 12 rug patterns and 12 curtain patterns in 8 colours each, 12 windows, 15 clocks (six of them digital), 7 picture frames, 6 fire screens, 7 wreaths, 7 garlands and 10 kinds of candle. The camera goes to whatever is being changed
+- The room in other styles: 5 fireplaces, 16 floors (wood, marble, tiles, stone), 12 rug patterns and 12 curtain patterns in 8 colours each, 12 windows, 15 clocks (six of them digital), 7 picture frames, 6 fire screens, 7 wreaths, 7 garlands and 10 kinds of candle. The camera goes to whatever is being changed, down to a single candle or stocking, and looks at the rug from above
+- Every style is shown as a small picture; a star makes it a favourite, and shuffling then draws only from the favourites
+- Ten ready-made themes change the whole room at once, and you can save up to twelve of your own
+- Undo and redo for everything in *Customize* (Ctrl+Z, Ctrl+Y), and a button that folds the menu away
 - The two modern fireplaces have a glass front that slides up into the wall for a new log, for marshmallows and for Santa
 - Fourteen remote-control cars, from a track racer to a fire engine, in any two colours, or a different one each time
 - Eight nutcrackers take turns, and the presents are wrapped in other papers and ribbons on every visit
@@ -34,7 +37,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - The snow stops now and then; with the window open it blows in, settles on the rug and melts
 - A picture frame on the mantel for a photo of your own, which stays in your browser
 - Each candle and each stocking can have a colour of its own
-- The bar at the bottom shows only the buttons you choose; every menu is in the settings too
+- A short bar at the bottom, with the other buttons under *More*; choose which go where in the settings
 - A full reset at the end of the settings puts everything back to the start
 - A small 3D world outside the window, with hills, fir trees and falling snow
 - The tree is dressed differently on every visit: lights, two garlands and 124 ornaments of 14 kinds. Fifteen tops for the tree, nine of them stars. The Tree menu changes each of them, one ornament at a time if you like, padlocks keep the parts you want to stay, and the whole tree turns
@@ -96,7 +99,7 @@ The clock on the mantel shows the time of the device. It ticks when you come clo
 
 Open the page in the TV browser. Smart TVs get a big layout made for the remote: arrows choose, OK presses, holding OK opens more options. Going up from the buttons leads into the room. If a TV is not recognised, add `?tv` to the address or turn on TV mode in the settings. The screen stays awake while the page is open.
 
-Very slow TVs switch by themselves to an ultra-light mode: the room is drawn once and only the fire, the lights and the snow move, which takes a small fraction of the work. It can also be turned on in the settings or with `?lite`. Everywhere else, phones and tablets included, the picture is drawn at full quality; the resolution only drops if the device cannot hold 30 frames per second.
+Very slow TVs switch by themselves to an ultra-light mode: the room is drawn once and only the fire, the lights and the snow move, which takes a small fraction of the work. It can also be turned on in the settings or with `?lite`. Everywhere else, phones and tablets included, the picture is drawn at full quality; the resolution only drops if the device cannot keep up, and on phones never so far that it looks blurry.
 
 On Android TV and Google TV (Xiaomi and others) browsers usually turn the arrows into a pointer. In TV Bro, hold OK, then press Down for Direct navigation, and the arrows go from button to button.
 
