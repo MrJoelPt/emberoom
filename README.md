@@ -22,13 +22,13 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
 - *Customize* gathers tree, room, candles, stockings, pet and toys in one menu with tabs, with a shuffle for every part and a turntable for the train, the car and the nutcracker
-- The room in other styles: 5 fireplaces, 16 floors (wood, marble, tiles, stone), 12 rug patterns and 12 curtain patterns in 8 colours each, 12 windows, 15 clocks (six of them digital), 7 picture frames, 6 fire screens, 7 wreaths, 7 garlands, 10 kinds of candle, 12 walls (paint, papers, boards, panelling, brick), 6 ceilings, and 6 skirting boards and 6 cornices, with the walls, ceiling, trims and window frame in any colour. Whatever has no padlock changes on every visit. The camera goes to whatever is being changed, down to a single candle or stocking, and looks at the rug from above
+- The room in other styles: 5 fireplaces, 16 floors (wood, marble, tiles, stone), 12 rug patterns and 12 curtain patterns in 8 colours each, 12 windows, 15 clocks (six of them digital), 7 picture frames, 6 fire screens, 7 wreaths, 7 garlands, 18 kinds of candle and 13 kinds of stocking (one for all, or a different one each), 12 walls (paint, papers, boards, panelling, brick), 6 ceilings, and 6 skirting boards and 6 cornices, with the walls, ceiling, trims and window frame in any colour. Whatever has no padlock changes on every visit. The camera goes to whatever is being changed, down to a single candle or stocking, and looks at the rug from above
 - Every style is shown as a small picture; a star makes it a favourite, and shuffling then draws only from the favourites
 - Ten ready-made themes change the whole room at once, and you can save up to twelve of your own
 - Undo and redo for everything in *Customize* (Ctrl+Z, Ctrl+Y), and a button that folds the menu away
 - The two modern fireplaces have a glass front that slides up into the wall for a new log, for marshmallows and for Santa
 - Fourteen remote-control cars, from a track racer to a fire engine, in any two colours, or a different one each time
-- Eight nutcrackers take turns, and the presents are wrapped in other papers and ribbons on every visit
+- Eight nutcrackers take turns, another one on every walk, and the presents are wrapped in other papers and ribbons on every visit
 - Icicles on the window crack, fall and grow back
 - Eight trains (steam, diesel, electric, high-speed, tram, wooden, candy, metro) in two colours of your choice, with seven kinds of wagon, or shuffled
 - The train has an on/off switch, speed, a pause between laps and volume
@@ -40,7 +40,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - A short bar at the bottom, with the other buttons under *More*; choose which go where in the settings
 - A full reset at the end of the settings puts everything back to the start
 - A small 3D world outside the window, with hills, fir trees and falling snow
-- The tree is dressed differently on every visit: lights, two garlands and 124 ornaments of 14 kinds. Fifteen tops for the tree, nine of them stars. The Tree menu changes each of them, one ornament at a time if you like, padlocks keep the parts you want to stay, and the whole tree turns
+- The tree is dressed differently on every visit: lights, two garlands and 124 ornaments of 14 kinds. Fifteen tops for the tree, nine of them stars. The Tree menu changes each of them, one ornament at a time if you like, padlocks keep the parts you want to stay, and the whole tree turns, with its top or without it
 - **Remote control from a phone:** open [/remote](https://mrjoelpt.github.io/joels-fireplace/remote/), type the 6-character code from the Remote button (or scan its QR code) and change anything from there, with a live picture to tap and turn; hold a button to open its menu. Messages pass through the public MQTT relays of EMQX and HiveMQ, encrypted end to end The invitation to the fireplace for two can be made and shared from the phone too, or under *More* on the page itself.
 - A snowman with a bowler hat and a lantern hops past the window and says hello
 - Walk around the whole room with WASD and the mouse (developer mode, on a computer)
