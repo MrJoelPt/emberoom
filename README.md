@@ -22,6 +22,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
 - *Customize* gathers tree, candles, stockings, pet and train in one menu with tabs
+- Seven trains (steam, diesel, electric, high-speed, tram, wooden, candy) in two colours of your choice, with seven kinds of wagon, or shuffled
 - The train has an on/off switch, speed, a pause between laps and volume
 - A low table by the presents holds the marshmallows, the cookies and a glass of milk
 - Boxes in the corner are ready for New Year's Eve
@@ -31,7 +32,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - The bar at the bottom shows only the buttons you choose; every menu is in the settings too
 - A full reset at the end of the settings puts everything back to the start
 - A small 3D world outside the window, with hills, fir trees and falling snow
-- The tree is dressed differently on every visit: lights, two garlands and 124 ornaments of 14 kinds. Fifteen tops for the tree, nine of them stars. The Tree menu changes each of them, one ornament at a time if you like, and padlocks keep the parts you want to stay
+- The tree is dressed differently on every visit: lights, two garlands and 124 ornaments of 14 kinds. Fifteen tops for the tree, nine of them stars. The Tree menu changes each of them, one ornament at a time if you like, padlocks keep the parts you want to stay, and the whole tree turns
 - **Remote control from a phone:** open [/remote](https://mrjoelpt.github.io/joels-fireplace/remote/), type the 6-character code from the Remote button (or scan its QR code) and change anything from there, with a live picture to tap and turn; hold a button to open its menu. Messages pass through the public MQTT relays of EMQX and HiveMQ, encrypted end to end
 - A snowman with a bowler hat and a lantern hops past the window and says hello
 - Walk around the whole room with WASD and the mouse (developer mode, on a computer)
