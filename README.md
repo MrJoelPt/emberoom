@@ -21,7 +21,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Optional folding fire screen that stops the sparks
 - At midnight on Christmas Eve Santa comes down the chimney; at New Year there are fireworks outside
 - Presents open to show a small toy and a joke, dealt out again on every visit
-- A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
+- A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree, along the hearth and round the low table, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
 - *Customize* gathers tree, room, candles, stockings, pet and toys in one menu with tabs, with a shuffle for every part and a turntable for the train, the car and the nutcracker
 - The room in other styles: 5 fireplaces, 16 floors (wood, marble, tiles, stone), 12 rug patterns and 12 curtain patterns in 8 colours each, 12 windows, 15 clocks (six of them digital), 7 picture frames, 6 fire screens, 7 wreaths, 7 garlands, 18 kinds of candle and 13 kinds of stocking (one for all, or a different one each), 12 walls (paint, papers, boards, panelling, brick), 6 ceilings, and 6 skirting boards and 6 cornices, with the walls, ceiling, trims and window frame in any colour. Whatever has no padlock changes on every visit. The camera goes to whatever is being changed, down to a single candle or stocking, and looks at the rug from above
@@ -39,7 +39,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Boxes in the corner are ready for New Year's Eve
 - The snow stops now and then; with the window open it blows in, settles on the rug and melts
 - A picture frame on the mantel for a photo of your own, which stays in your browser
-- Each candle and each stocking can have a colour of its own
+- Each candle and each stocking can have a colour of its own, or be put away with the eye under it in *Customize*
 - A short bar at the bottom, with the other buttons under *More*; choose which go where in the settings
 - A full reset at the end of the settings puts everything back to the start
 - A small 3D world outside the window, with hills, fir trees and falling snow
