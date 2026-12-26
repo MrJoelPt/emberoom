@@ -28,6 +28,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Every style is shown as a small picture; a star makes it a favourite, and shuffling then draws only from the favourites
 - Ten ready-made themes change the whole room at once, and you can save up to twelve of your own
 - Undo and redo for everything in *Customize* (Ctrl+Z, Ctrl+Y), and a button that folds the menu away
+- *Save room*, under *More*, writes the whole room to a file and opens it again here or on another device
 - The two modern fireplaces have a glass front that slides up into the wall for a new log, for marshmallows and for Santa
 - Fourteen remote-control cars, from a track racer to a fire engine, in any two colours, or a different one each time
 - Eight nutcrackers take turns, another one on every walk, and the presents are wrapped in other papers and ribbons on every visit
