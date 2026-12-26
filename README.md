@@ -21,7 +21,12 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Presents open to show a small toy and a joke, dealt out again on every visit
 - A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
-- *Customize* gathers tree, candles, stockings, pet and train in one menu with tabs
+- *Customize* gathers tree, room, candles, stockings, pet and train in one menu with tabs, with a shuffle for every part
+- The room in other styles: 5 fireplaces, 9 rugs, 8 curtains, 6 windows, 10 clocks (four of them digital), 7 picture frames, 6 fire screens, 7 wreaths and 7 garlands
+- The two modern fireplaces have a glass front that slides up into the wall for a new log, for marshmallows and for Santa
+- Nine remote-control cars, from a track racer to a snow plough, in any two colours, or a different one each time
+- Eight nutcrackers take turns, and the presents are wrapped in other papers and ribbons on every visit
+- Icicles on the window crack, fall and grow back
 - Seven trains (steam, diesel, electric, high-speed, tram, wooden, candy) in two colours of your choice, with seven kinds of wagon, or shuffled
 - The train has an on/off switch, speed, a pause between laps and volume
 - A low table by the presents holds the marshmallows, the cookies and a glass of milk
@@ -39,7 +44,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Tells you when a new version is out
 - Animals in the yard: a fox, a hare, a stag, an owl on the fence and geese in the sky, leaving tracks in the snow
 - Low-spec mode in the settings for weaker PCs
-- A nutcracker marches past the hearth and a remote-control car races over the rug from time to time
+- A nutcracker marches past the hearth and the car races over the rug from time to time
 - Santa flies past the moon now and then, and sometimes slips off the roof
 - The window opens: wind and snow blow in, the fire leans and the candles go out, and if it stays open too long so does the fire
 - The interface hides after 5 seconds
