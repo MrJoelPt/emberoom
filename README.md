@@ -86,7 +86,7 @@ Open `index.html` in a browser. It needs internet to load [three.js](https://thr
 
 ## Fireplace for Two (or more)
 
-Under *More*, *Fireplace for Two (or more)* makes a private link. Whoever opens it shares the room with you, as many people as you like: fire, lights, candles, tree, stockings, presents, pet, train, visits, weather in the window and music are the same for everyone, and a heart button sends hearts. Work mode is shared too, but each person still needs the password once to see it. Your photo, the volume and the camera stay your own. Messages pass through the same public relays as the remote, encrypted end to end; the key is in the part of the link that browsers never send.
+Under *More*, *Fireplace for Two (or more)* makes a private link. Whoever opens it shares the room with you, as many people as you like: fire, lights, candles, tree, stockings, presents, pet, train, visits, weather in the window and music are the same for everyone, and a heart button sends hearts. The one who invites sets work mode and moves the camera for everyone; a guest can keep a camera of their own with the *Camera* button on the bar. Photos and volume are not shared. Messages pass through the same public relays as the remote, encrypted end to end; the key is in the part of the link that browsers never send.
 
 ## Real weather and time
 
