@@ -21,13 +21,13 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Presents open to show a small toy and a joke, dealt out again on every visit
 - A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree and along the hearth, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
-- *Customize* gathers tree, room, candles, stockings, pet and train in one menu with tabs, with a shuffle for every part
-- The room in other styles: 5 fireplaces, 9 rugs, 8 curtains, 6 windows, 10 clocks (four of them digital), 7 picture frames, 6 fire screens, 7 wreaths and 7 garlands
+- *Customize* gathers tree, room, candles, stockings, pet and toys in one menu with tabs, with a shuffle for every part and a turntable for the train, the car and the nutcracker
+- The room in other styles: 5 fireplaces, 16 floors (wood, marble, tiles, stone), 12 rug patterns and 12 curtain patterns in 8 colours each, 12 windows, 15 clocks (six of them digital), 7 picture frames, 6 fire screens, 7 wreaths, 7 garlands and 10 kinds of candle. The camera goes to whatever is being changed
 - The two modern fireplaces have a glass front that slides up into the wall for a new log, for marshmallows and for Santa
-- Nine remote-control cars, from a track racer to a snow plough, in any two colours, or a different one each time
+- Fourteen remote-control cars, from a track racer to a fire engine, in any two colours, or a different one each time
 - Eight nutcrackers take turns, and the presents are wrapped in other papers and ribbons on every visit
 - Icicles on the window crack, fall and grow back
-- Seven trains (steam, diesel, electric, high-speed, tram, wooden, candy) in two colours of your choice, with seven kinds of wagon, or shuffled
+- Eight trains (steam, diesel, electric, high-speed, tram, wooden, candy, metro) in two colours of your choice, with seven kinds of wagon, or shuffled
 - The train has an on/off switch, speed, a pause between laps and volume
 - A low table by the presents holds the marshmallows, the cookies and a glass of milk
 - Boxes in the corner are ready for New Year's Eve
