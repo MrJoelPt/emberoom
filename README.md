@@ -47,6 +47,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - **Remote control from a phone:** open [/remote](https://mrjoelpt.github.io/emberoom/remote/), type the 6-character code from the Remote button (or scan its QR code) and change anything from there, with a live picture to tap and turn; hold a button to open its menu. Messages pass through the public MQTT relays of EMQX and HiveMQ, encrypted end to end. The invitation to *Fireplace for Two (or more)* can be made and shared from the phone too.
 - A snowman with a bowler hat and a lantern hops past the window and says hello
 - Walk around the whole room with WASD and the mouse (developer mode, on a computer)
+- See the room split into meshlets, one colour each, with a live count (developer mode)
 - Tells you when a new version is out
 - Animals in the yard: a fox, a hare, a stag, an owl on the fence and geese in the sky, leaving tracks in the snow
 - Low-spec mode in the settings for weaker PCs
@@ -79,10 +80,6 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 | Santa at the window | Press and hold the window | |
 | Fire screen | Button; tap the screen to remove it | `G` |
 | Music | Button | `M` |
-
-## Run it locally
-
-Open `index.html` in a browser. It needs internet to load [three.js](https://threejs.org) and the fonts.
 
 ## Fireplace for Two (or more)
 
