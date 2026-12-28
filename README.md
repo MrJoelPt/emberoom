@@ -19,7 +19,9 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Candles, curtains, stockings and presents react to a tap
 - The wax of the candles comes in any colour (right-click or hold Candles)
 - Optional folding fire screen that stops the sparks
-- At midnight on Christmas Eve Santa comes down the chimney; at New Year there are fireworks outside
+- At midnight on Christmas Eve Santa comes down the chimney
+- **New Year mode**, from 18:00 on December 31 to the end of January 1, or any day from *More*, *New Year*: a mirror ball, bunting and a party hat for the pet. Fireworks outside the window count down the last ten seconds and then write *Happy New Year* and the year in your language
+- For midnight: champagne to open, twelve grapes to eat with the twelve strokes of the clock, rockets to launch, sparklers to draw with, confetti, a disco tune, *Auld Lang Syne*, and a wish on paper to burn in the fire, which is never saved or sent
 - Presents open to show a small toy and a joke, dealt out again on every visit
 - A cat or a dog sleeps on the rug and chases the toy car (choose its breed, coat and eyes), a train runs round the tree, along the hearth and round the low table, cookies vanish when nobody is looking, and there is a marshmallow to toast
 - Nineteen old carols on a music box, played at random without repeating the last three, with separate volumes for fire, wind, effects and music
@@ -55,7 +57,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - Santa flies past the moon now and then, and sometimes slips off the roof
 - The window opens: wind and snow blow in, the fire leans and the candles go out, and if it stays open too long so does the fire
 - The interface hides after 5 seconds
-- Follows the device language: Português, English, Español, Català, Français, Deutsch, Italiano, Hrvatski, Polski
+- Follows the device language: Português, English, Español, Català, Français, Deutsch, Italiano, Hrvatski, Polski, Svenska
 - An optional resource monitor in the settings: frames per second, CPU and GPU time, memory, drawing and network
 
 ## Controls
@@ -83,7 +85,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 
 ## Fireplace for Two (or more)
 
-Under *More*, *Fireplace for Two (or more)* makes a private link. Whoever opens it shares the room with you, as many people as you like: fire, lights, candles, tree, stockings, presents, pet, train, visits, weather in the window and music are the same for everyone, and a heart button sends hearts. The one who invites sets work mode and moves the camera for everyone; a guest can keep a camera of their own with the *Camera* button on the bar. Photos and volume are not shared. Messages pass through the same public relays as the remote, encrypted end to end; the key is in the part of the link that browsers never send.
+Under *More*, *Fireplace for Two (or more)* makes a private link. Whoever opens it shares the room with you, as many people as you like: fire, lights, candles, tree, stockings, presents, pet, train, visits, weather in the window and music are the same for everyone, the New Year countdown and champagne included, and a heart button sends hearts. The one who invites sets work mode and moves the camera for everyone; a guest can keep a camera of their own with the *Camera* button on the bar. Photos and volume are not shared. Messages pass through the same public relays as the remote, encrypted end to end; the key is in the part of the link that browsers never send.
 
 ## Real weather and time
 
