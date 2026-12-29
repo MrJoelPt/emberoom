@@ -56,6 +56,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 - A nutcracker marches past the hearth and the car races over the rug from time to time
 - Santa flies past the moon now and then, and sometimes slips off the roof
 - The window opens: wind and snow blow in, the fire leans and the candles go out, and if it stays open too long so does the fire
+- Lean out of the open window for a full-screen view of the snow, the animals, Santa and the New Year fireworks
 - The interface hides after 5 seconds
 - Follows the device language: Português, English, Español, Català, Français, Deutsch, Italiano, Hrvatski, Polski, Svenska
 - An optional resource monitor in the settings: frames per second, CPU and GPU time, memory, drawing and network
@@ -78,6 +79,7 @@ An interactive 3D Christmas fireplace in a single HTML file, with the sound of b
 | Lights, candles, song list and sound mixer | Right-click (or press and hold) Lights, Candles, Music or Sound | |
 | Move a popup | Drag it | |
 | Open the window | Tap its brass handle | `J` |
+| Look outside | Tap the eye by the open window, drag to look around | arrow keys, `Esc` to go back in |
 | Curtains | Tap the window | `C` |
 | Santa at the window | Press and hold the window | |
 | Fire screen | Button; tap the screen to remove it | `G` |

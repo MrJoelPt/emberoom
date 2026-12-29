@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- EmbeRoom. Copyright (c) 2026 MrJoelPt. All rights reserved. See LICENSE at https://github.com/MrJoelPt/emberoom -->
 <title>EmbeRoom remote</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-I9v8GDSpXU1/ECZ7JGIHZRFOffjbAYA5JjqHetVFrrA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data: https://mrjoelpt.github.io; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2KGc0go8iJgzy+hr+ibZTRZ4V49RQDGXSMp5i3ePaLQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data: https://mrjoelpt.github.io; connect-src wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a0b07"><meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="https://mrjoelpt.github.io/emberoom/logo.svg"><link rel="apple-touch-icon" href="https://mrjoelpt.github.io/emberoom/icon-180.png">
@@ -157,7 +157,7 @@ function got(d,bin){seen=now();if(lost){lost=false;hi()}
  else if(d.t==='p'){if(d.v<vp)return;vp=d.v;if(d.p!==tab)return;if((d.a||0)<wait&&now()-waitT<2500)return;const n=clean(d.h);if(box.id!==d.p){box.textContent='';box.id=d.p;$('body').scrollTop=0}kids(box,n)}
  note()}
 let sayT=0;const say=m=>{$('say').textContent=m;$('say').classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>$('say').classList.remove('on'),3500)};
-const ICON={11:'<path d="M3 4h18M5 4c0 7-1 12-2 16h5c1-5 2-9 2-16M19 4c0 7 1 12 2 16h-5c-1-5-2-9-2-16"/>',14:'<path d="M4 3h16v18H4zM12 3v18M4 12h16"/>',ctr:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.500"/>',home:'<rect x="7" y="2.500" width="10" height="19" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M10 13.500h.01M14 13.500h.01M10 17h.01M14 17h.01"/>'};
+const ICON={90:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',11:'<path d="M3 4h18M5 4c0 7-1 12-2 16h5c1-5 2-9 2-16M19 4c0 7 1 12 2 16h-5c-1-5-2-9-2-16"/>',14:'<path d="M4 3h16v18H4zM12 3v18M4 12h16"/>',ctr:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.500"/>',home:'<rect x="7" y="2.500" width="10" height="19" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M10 13.500h.01M14 13.500h.01M10 17h.01M14 17h.01"/>'};
 const face=(b,s,n)=>{const k=s+'|'+n;if(b._k===k)return;b._k=k;b.textContent='';const v=clean('<svg viewBox="0 0 24 24" aria-hidden="true">'+s+'</svg>').firstChild;b.append(document.importNode(v,true));const t=document.createElement('span');t.textContent=n;b.append(t)};
 const row=(par,L,make)=>{while(par.children.length>L.length)par.lastChild.remove();L.forEach((o,i)=>{let b=par.children[i];if(!b){b=document.createElement('button');par.append(b)}make(b,o)})};
 /* the menu behind each button, and the order of the buttons */
